@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#765b35">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="apple-mobile-web-app-title" content="Dragon Explorer">
+	<link rel="manifest" href="./manifest.webmanifest">
+	<link rel="icon" type="image/svg+xml" href="./icon.svg">
+	<link rel="apple-touch-icon" href="./icon.svg">
+	<title>Dragon Explorer – Drachen-Entdecker-App</title>
+	<style>
+		:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#193247;background:#f3f7f8;font-synthesis:none}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1100px;margin:auto;padding:26px 20px 50px}header{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-weight:850;font-size:21px;letter-spacing:-.5px}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#d9f5ed;font-size:25px}.hero{padding:30px;border-radius:22px;color:white;background:linear-gradient(115deg,#173e5b,#278a91);box-shadow:0 12px 30px #173e5b22}.hero h1{margin:0 0 7px;font-size:clamp(28px,5vw,40px);letter-spacing:-1px}.hero p{margin:0;color:#d9eff0}.toolbar{display:flex;gap:10px;margin:22px 0}.toolbar input,.toolbar select,.scan-search{padding:12px 14px;border:1px solid #dfe8eb;border-radius:12px;background:white;color:#193247;font:inherit}.toolbar input{flex:1;min-width:0}.toolbar input:focus,.toolbar select:focus,.scan-search:focus{outline:3px solid #3ebba533;border-color:#3ebba5}.button{border:0;border-radius:11px;padding:11px 15px;background:#197f7b;color:white;font:inherit;font-weight:700;cursor:pointer}.button:hover{background:#126763}.button.secondary{background:#e8f1f2;color:#23495a}.button.secondary:hover{background:#d9e8e9}.heading{display:flex;justify-content:space-between;align-items:baseline;margin:20px 2px 12px}.heading h2{margin:0;font-size:19px}.muted{color:#718493;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{overflow:hidden;border:1px solid #e1eaed;border-radius:17px;background:white;transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #203f5315}.art{height:135px;display:grid;place-items:center;background:var(--wash);font-size:70px;position:relative}.num{position:absolute;top:11px;left:13px;color:#627986;font-size:12px;font-weight:750}.favorite{position:static;border:0;border-radius:10px;background:#eff5f6;color:#58717c;font-size:22px;line-height:1;padding:6px 9px;cursor:pointer}.favorite[aria-pressed=true]{color:#e39a1e}.body{padding:14px 15px 16px}.name{margin:0;font-size:17px}.badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:var(--pill);color:var(--tone);font-size:11px;font-weight:750}.desc{min-height:38px;margin:9px 0 12px;color:#718493;font-size:13px}.card-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.source{color:#718493;font-size:11px}.empty{grid-column:1/-1;padding:35px;text-align:center;border-radius:15px;background:white;color:#718493}.rank{display:grid;gap:8px;margin:0 0 24px;padding:0;list-style:none}.rank li{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #e1eaed;border-radius:12px;background:white}.rank-name{flex:1;font-weight:700}.rank-position{color:#278a91;font-weight:850}.rank button{border:0;border-radius:8px;padding:6px 9px;background:#eff5f6;color:#193247;font:inherit;cursor:pointer}.rank-empty{padding:15px;border-radius:12px;background:white;color:#718493}.modal{position:fixed;inset:0;z-index:5;display:none;place-items:center;padding:18px;background:#10283bb3}.modal.open{display:grid}.panel{position:relative;width:min(470px,100%);max-height:90vh;overflow:auto;border-radius:20px;background:white}.panel .art{height:190px;font-size:95px}.details{padding:20px}.details h2{margin:0}.details p{color:#718493}.close{position:absolute;top:12px;right:12px;border:0;border-radius:9px;padding:7px 10px;background:white;cursor:pointer}.facts{display:flex;flex-wrap:wrap;gap:8px}.facts span{padding:8px 10px;border-radius:9px;background:#eff5f6;color:#4e6878;font-size:13px}.scan-panel{width:min(600px,100%);padding:22px}.scan-panel h2{margin:0 0 8px}.scan-panel p{color:#718493}.camera{width:100%;max-height:48vh;min-height:150px;object-fit:cover;border-radius:14px;background:#122b3b}.scan-preview{width:100%;max-height:35vh;object-fit:contain;border-radius:12px;background:#eff5f6}.scan-controls{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.scan-search{width:100%;margin:12px 0}.scan-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:200px;overflow:auto}.scan-choice{display:flex;align-items:center;gap:8px;border:1px solid #e1eaed;border-radius:10px;padding:9px;background:white;text-align:left;color:#193247;font:inherit;cursor:pointer}.scan-choice:hover{border-color:#3ebba5}.scan-choice span:first-child{font-size:24px}.notice{padding:10px 12px;border-radius:10px;background:#fff5da;color:#735316;font-size:13px}.status{min-height:1.4em;color:#a33;font-size:13px}.hidden{display:none!important}@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.wrap{padding:16px 13px 35px}.grid{gap:9px}.art{height:110px;font-size:58px}.body{padding:11px}.desc{font-size:12px}.toolbar{flex-direction:column}.hero{padding:23px}.scan-results{grid-template-columns:1fr}}
+		.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:22px}.mode-card{display:flex;min-height:190px;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:24px;border:1px solid #e1eaed;border-radius:18px;background:white;color:#193247;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s}.mode-card:hover,.mode-card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #203f5315;outline:3px solid #3ebba533}.mode-icon{font-size:42px}.mode-card strong{font-size:20px}.mode-card span:last-child{color:#718493;font-size:14px}.mode-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;padding:14px 16px;border-radius:12px;background:white}.mode-toolbar input{flex:1;min-width:0;padding:12px 14px;border:1px solid #dfe8eb;border-radius:12px;background:white;color:#193247;font:inherit}.mode-toolbar input:focus{outline:3px solid #3ebba533;border-color:#3ebba5}.locked-card{background:#edf1f3}.locked-card .art{background:#e2e8eb!important;color:#718493}.locked-name{color:#536a78}.progress-text{font-weight:750;color:#23495a}.rank-mode-actions{margin-top:16px}.mode-back{margin-left:auto}.mode-hero{margin-bottom:20px}.card[data-open]{cursor:pointer}.card[data-open]:focus-visible{outline:3px solid #3ebba5;outline-offset:2px}.detail-list{display:grid;gap:10px;margin:18px 0}.detail-list div{padding:11px 13px;border-radius:10px;background:#eff5f6}.detail-list dt{color:#718493;font-size:12px;font-weight:700}.detail-list dd{margin:3px 0 0;color:#193247}.detail-description{line-height:1.55}.profile-title{margin:20px 0 0;font-size:15px}.wiki-link{display:inline-block;margin:0 0 12px;color:#197f7b;font-weight:700}.source-credit{margin:20px 2px;color:#718493;font-size:12px}.source-credit a{color:#197f7b}@media(max-width:700px){.mode-grid{grid-template-columns:1fr}.mode-card{min-height:140px;padding:20px}.mode-toolbar{align-items:flex-start;flex-direction:column}.mode-toolbar input{width:100%}}
+		.map-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:16px;align-items:start}.map-canvas{overflow:hidden;border:1px solid #a79872;border-radius:18px;background:#e5d6ad;box-shadow:inset 0 0 22px #76634622}.dragon-map{display:block;width:100%;height:auto;min-height:320px}.map-land{fill:#c4c08f;stroke:#746648;stroke-width:3}.map-land-dark{fill:#aeb483;stroke:#746648;stroke-width:3}.map-label{fill:#584a31;font:700 12px Georgia,serif;letter-spacing:1px}.map-contour,.map-mountain,.map-tree{fill:none;stroke:#85744f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.72}.map-mountain{fill:#e2d5ae}.map-tree{fill:#728161}.map-route{fill:none;stroke:#8d553e;stroke-width:2;stroke-dasharray:4 8;opacity:.72}.map-compass{fill:none;stroke:#6f4f32;stroke-width:2}.map-compass text{fill:#6f4f32;text-anchor:middle;font:700 13px Georgia,serif}.map-marker{cursor:pointer;outline:none}.map-marker circle{fill:#725b3a;stroke:#f6edcf;stroke-width:4;transition:fill .15s, r .15s}.map-marker text{fill:white;text-anchor:middle;dominant-baseline:central;font:800 13px system-ui,sans-serif;pointer-events:none}.map-marker .map-marker-label{fill:#493b28;font:700 11px Georgia,serif;paint-order:stroke;stroke:#eee2bd;stroke-width:3px;stroke-linejoin:round}.map-marker:hover circle,.map-marker:focus circle{fill:#a34e32;r:25}.map-marker.selected circle{fill:#a34e32}.map-panel{padding:16px;border:1px solid #ded2b3;border-radius:16px;background:#fffdf6}.map-panel h2{margin:0 0 12px;font-size:18px}.map-region-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.map-region-button{border:1px solid #e6ddc8;border-radius:9px;padding:8px 9px;background:#fbf8ee;color:#4f402a;text-align:left;font:inherit;font-size:13px;cursor:pointer}.map-region-button[aria-pressed=true]{border-color:#a17742;background:#f1e7ce}.map-region-button small{display:block;margin-top:2px;color:#85775e}.map-list-heading{display:flex;justify-content:space-between;gap:8px;margin:18px 0 8px}.map-list-heading h3{margin:0;font-size:15px}.map-list-heading span{color:#85775e;font-size:12px}.map-dragon-list{display:grid;gap:6px;max-height:350px;overflow:auto}.map-dragon{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:9px;padding:8px;background:#f5f0e2;color:#403722;text-align:left;font:inherit;cursor:pointer}.map-dragon:hover{background:#ece0c1}.map-dragon span:first-child{font-size:22px}.map-dragon small{display:block;color:#85775e}.map-empty{padding:12px;color:#85775e;font-size:13px}@media(max-width:850px){.map-layout{grid-template-columns:1fr}.dragon-map{min-height:250px}.map-dragon-list{max-height:280px}}
+		:root{font-family:Georgia,"Times New Roman",serif;color:#342b1e;background:#d7cba9;font-synthesis:none}body{background-color:#d8cba8;background-image:repeating-linear-gradient(0deg,#78684408 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,#78684406 0 1px,transparent 1px 7px)}.wrap{max-width:1240px;min-height:100vh;padding:26px clamp(14px,3vw,34px) 48px;background:#f5efdE;box-shadow:0 0 34px #45371f30;border-right:1px solid #b9a77d;border-left:1px solid #b9a77d}header{padding-bottom:14px;border-bottom:1px solid #c9b98f;color:#352b1d;font-family:Georgia,"Times New Roman",serif;letter-spacing:1px}.logo{border:1px solid #b59c64;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbf2d5,#cbb77e);box-shadow:inset 0 0 0 3px #f4e8c8}.hero{position:relative;overflow:hidden;padding:32px;border:1px solid #b9a77b;border-radius:7px;color:#352b1d;background:linear-gradient(135deg,#fbf5e4,#eadfbe);box-shadow:inset 0 0 0 4px #f6edd6,inset 0 0 0 5px #c7b588,0 6px 16px #47371f14}.hero:before{display:block;margin-bottom:12px;color:#886c3f;content:"DRACHEN-FELDFÜHRER  /  FELDNOTIZEN";font-family:Georgia,"Times New Roman",serif;font-size:11px;font-weight:700;letter-spacing:2px}.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.5px}.hero p{color:#65583f}.toolbar input,.toolbar select,.scan-search,.mode-toolbar input{border-color:#c9bb98;border-radius:5px;background:#fffaf0;color:#352b1d;font-family:Georgia,"Times New Roman",serif}.toolbar input:focus,.toolbar select:focus,.scan-search:focus,.mode-toolbar input:focus{outline:3px solid #97754733;border-color:#967344}.button{border:1px solid #60482a;border-radius:4px;background:#765b35;color:#fff7e4;font-family:Georgia,"Times New Roman",serif;box-shadow:inset 0 1px #ffffff38}.button:hover{background:#5e472b}.button.secondary{border-color:#c9b98f;background:#eee3c5;color:#4f4029}.button.secondary:hover{background:#e5d7b1}.heading h2,.map-panel h2,.map-list-heading h3,.details h2,.profile-title{font-family:Georgia,"Times New Roman",serif;color:#3c3020}.muted{color:#847457}.mode-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.mode-card{position:relative;min-height:205px;border:1px solid #c5b48a;border-radius:6px;background:linear-gradient(145deg,#fffaf0,#f0e6cb);color:#392f20;box-shadow:0 3px 8px #4e3d2112;transition:transform .18s,box-shadow .18s}.mode-card:hover,.mode-card:focus-visible{outline:2px solid #8a6c3d;box-shadow:0 8px 18px #4e3d2126}.mode-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid #c5b48a;border-radius:50%;background:#f4e9c9;box-shadow:inset 0 0 0 4px #fbf5e4}.mode-card strong{font-family:Georgia,"Times New Roman",serif;color:#493722}.mode-card span:last-child{color:#756447}.mode-toolbar,.map-panel{border-color:#d0c19e;background:#fbf6e8}.grid{gap:16px}.card{border:1px solid #c5b48a;border-radius:5px;background:#fff9eb;box-shadow:0 3px 8px #4e3d2110}.card:hover{box-shadow:0 8px 18px #4e3d2125}.art{background:linear-gradient(145deg,var(--wash),#efe2c2);border-bottom:1px solid #d5c59f}.art:after{position:absolute;width:104px;height:104px;border:1px solid #745d382e;border-radius:50%;content:"";box-shadow:0 0 0 8px #f5ecd41c,0 0 0 16px #f5ecd414}.art>span[aria-hidden=true]{position:relative;z-index:1;filter:drop-shadow(0 3px 1px #4a3a2220)}.num{z-index:2;color:#786344;font-family:Georgia,"Times New Roman",serif}.body{padding:15px}.name{color:#3d3020;font-family:Georgia,"Times New Roman",serif}.badge{border:1px solid color-mix(in srgb,var(--tone) 28%,transparent);border-radius:3px;font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px}.desc,.source{color:#786b50}.favorite{border:1px solid #d2c19a;border-radius:4px;background:#f2e7c9;color:#75582d}.favorite[aria-pressed=true]{color:#a76b22}.empty,.rank-empty{border:1px solid #c5b48a;border-radius:5px;background:#fff9eb;color:#756447}.rank li{border:1px solid #c5b48a;border-radius:5px;background:#fff9eb}.rank-position{color:#805f31}.rank button{border:1px solid #d2c19a;border-radius:4px;background:#f2e7c9;color:#493722}.detail-list div{border:1px solid #dfd1af;border-left:3px solid #9a7a48;border-radius:3px;background:#f8f0da}.detail-list dt{color:#816d4a}.detail-list dd{color:#3d3020}.wiki-link,.source-credit a{color:#76552d}.modal{background:#2f261bc2}.panel{border:4px double #b6a274;border-radius:7px;background:#f8f1df;box-shadow:0 16px 50px #17120b55}.panel .art{border-bottom:2px solid #b9a77d}.details{padding:22px}.details p{color:#6e6047}.close{border:1px solid #c9b98f;border-radius:4px;background:#f8f0da;color:#493722}.facts span{border:1px solid #d7c8a4;border-radius:4px;background:#f2e8ce;color:#57472e}.scan-panel{background:#f8f1df}.scan-panel p{color:#6e6047}.camera,.scan-preview{border:1px solid #b9a77d;border-radius:5px;background:#e6dcc1}.scan-choice{border-color:#d4c49e;border-radius:4px;background:#fff9eb;color:#3d3020}.scan-choice:hover{border-color:#8f7040;background:#f5ecd6}.notice{border:1px solid #d4c39a;border-radius:4px;background:#f5e8c5;color:#67502c}.status{color:#8f3e2d}.source-credit{color:#847457}.map-panel{border-color:#c7b589;border-radius:5px}.map-region-button{border-color:#d4c49e;border-radius:4px;background:#fff9eb;color:#4f4029;font-family:Georgia,"Times New Roman",serif}.map-region-button[aria-pressed=true]{border-color:#987847;background:#efe2c2}.map-dragon{border:1px solid #e0d2b1;border-radius:4px;background:#f7efd9;color:#403722}.map-dragon:hover{background:#eee1c1}.map-empty{color:#786b50}@media(max-width:700px){.hero{padding:23px}.mode-card{min-height:145px}.wrap{border:0}.hero:before{font-size:10px;letter-spacing:1px}}
+		:root{color:#e4edf5;background:#07111d;color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}body{min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#12304a 0,transparent 36%),radial-gradient(ellipse at 90% 15%,#0b383e 0,transparent 30%),#07111d}.wrap{max-width:1380px;background:transparent;box-shadow:none;border:0}header{color:#ecf5fb;border-color:#263e51;font-family:inherit;letter-spacing:.04em}.logo{border:1px solid #34717b;background:linear-gradient(145deg,#153f55,#0c252f);box-shadow:0 0 22px #17b9bd20}.hero{border:1px solid #27536a;border-radius:20px;color:#eff8ff;background:linear-gradient(115deg,#102940,#123d4c 60%,#0e5555);box-shadow:0 18px 48px #02080e70,inset 0 1px #ffffff12}.hero:before{color:#6ed4d0;content:"DRAGON FIELD GUIDE  /  ENZYKLOPÄDIE";font-family:inherit}.hero p{color:#bfd2df}.heading h2,.map-panel h2,.map-list-heading h3,.details h2,.profile-title{color:#e8f4fa;font-family:inherit}.muted{color:#91a9b9}.toolbar input,.toolbar select,.scan-search,.mode-toolbar input,.filter-field select{border:1px solid #294257;border-radius:10px;background:#0d1b29;color:#e3edf5;font-family:inherit}.toolbar input:focus,.toolbar select:focus,.scan-search:focus,.mode-toolbar input:focus,.filter-field select:focus{outline:3px solid #27c8c344;border-color:#36c1c0}.button{border:1px solid #248f91;border-radius:9px;background:linear-gradient(120deg,#147f88,#16a0a0);color:white;box-shadow:0 4px 14px #0e979428}.button:hover{background:#17a2a3}.button.secondary{border:1px solid #31566a;background:#132b3b;color:#c5e0eb}.button.secondary:hover{background:#1b3c4d}.toolbar{flex-wrap:wrap}.atlas-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 8px;padding:14px;border:1px solid #20384b;border-radius:14px;background:#0b1723}.filter-field{display:grid;gap:6px;color:#9eb4c2;font-size:12px;font-weight:700}.filter-field select{width:100%;padding:10px 11px}.filter-note{margin:8px 2px;color:#8198a8;font-size:12px}.mode-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.mode-card{min-height:188px;border:1px solid #274354;border-radius:15px;background:linear-gradient(145deg,#102233,#0c1926);color:#e8f3f8;box-shadow:0 10px 24px #02080c50;transition:transform .22s,border-color .22s,box-shadow .22s}.mode-card:hover,.mode-card:focus-visible{border-color:#29bfc0;outline:2px solid #29bfc066;box-shadow:0 14px 32px #05131e}.mode-icon{border:1px solid #2c6672;border-radius:14px;background:linear-gradient(145deg,#123746,#102638);box-shadow:inset 0 0 18px #25bcc020}.mode-card strong{color:#eff9ff}.mode-card span:last-child{color:#9bb2bf}.mode-toolbar,.map-panel{border-color:#244153;background:#0c1a27}.progress-text{color:#a7dadd}.grid{gap:16px}.card{border:1px solid #233d50;border-radius:15px;background:linear-gradient(160deg,#102131,#0b1722);box-shadow:0 8px 24px #02090f80;transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{border-color:#237d84;box-shadow:0 14px 30px #02090fa6}.art{overflow:hidden;background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--wash) 85%,#102334),#0b1722 78%);border-bottom:1px solid #233d50}.art:after{width:118px;height:118px;border-color:#62c7c328;box-shadow:0 0 0 10px #62c7c30a,0 0 34px #2cb7ba18}.art>span[aria-hidden=true]{filter:drop-shadow(0 5px 8px #0008)}.dragon-image{position:absolute;z-index:1;inset:0;width:100%;height:100%;padding:14px 22px 24px;object-fit:contain;filter:drop-shadow(0 8px 8px #0008)}.image-credit{position:absolute;z-index:3;right:5px;bottom:5px;left:5px;overflow:hidden;padding:4px 6px;border-radius:5px;background:#06111dd9;color:#b9d1dd;text-align:left;font:10px/1.3 system-ui,sans-serif;text-overflow:ellipsis}.image-credit span{display:inline}.num{z-index:4;color:#9bb6c5}.body{padding:15px}.name{color:#eaf4fa}.badge{border:1px solid #31596a;border-radius:5px;background:#142b38;color:#83d7d2;font-family:inherit}.desc,.source{color:#91a8b7}.favorite{border:1px solid #31556a;border-radius:8px;background:#122a39;color:#b5cbd6}.favorite[aria-pressed=true]{color:#ffca66}.empty,.rank-empty{border:1px solid #274354;border-radius:14px;background:#0d1b28;color:#9eb3c0}.rank li{border:1px solid #274354;border-radius:11px;background:#0d1b28}.rank-position{color:#58d0cb}.rank button{border:1px solid #31556a;border-radius:7px;background:#132a39;color:#d7e8ef}.detail-list div{border:1px solid #223d50;border-left:3px solid #218e94;border-radius:8px;background:#102131}.detail-list dt{color:#8eabba}.detail-list dd{color:#e0edf3}.wiki-link,.source-credit a{color:#61d2d0}.source-credit{color:#8ba3b2}.modal{background:#020a11d9;backdrop-filter:blur(8px)}.panel{width:min(820px,100%);border:1px solid #31717c;border-radius:18px;background:linear-gradient(160deg,#102231,#0a1722);box-shadow:0 22px 80px #000b}.panel .art{height:240px;border-bottom:1px solid #29485a}.details{padding:22px}.details p{color:#adbfcb}.close{z-index:4;border:1px solid #31566a;border-radius:8px;background:#122b3b;color:#e4f0f5}.facts span{border:1px solid #315369;border-radius:8px;background:#122b3b;color:#c3dce6}.scan-panel{background:#0d1c29}.scan-panel p{color:#a9bdc9}.camera,.scan-preview{border:1px solid #31566a;border-radius:10px;background:#07111d}.scan-choice{border-color:#274354;border-radius:9px;background:#102131;color:#dceaf1}.scan-choice:hover{border-color:#28bfc0;background:#14303d}.notice{border:1px solid #685935;border-radius:9px;background:#2c2718;color:#f0d99c}.status{color:#ff9e92}.locked-card{background:#101a24}.locked-card .art{background:#101a24!important;color:#91a7b5}.locked-name{color:#9fb0bb}.map-panel{border-color:#294759;background:#0c1a27}.map-region-button{border-color:#315063;border-radius:8px;background:#102333;color:#cfdee6}.map-region-button[aria-pressed=true]{border-color:#28a7aa;background:#12353e}.map-region-button small,.map-list-heading span,.map-dragon small,.map-empty{color:#94aab6}.map-dragon{border:1px solid #1e384a;border-radius:8px;background:#102131;color:#dceaf1}.map-dragon:hover{background:#173340}.map-canvas{border-color:#476276}.map-marker .map-marker-label{fill:#fff2d6;stroke:#342a1d}.detail-description{color:#b4c6d1}.commons-gallery{margin:24px 0;padding:16px;border:1px solid #244357;border-radius:12px;background:#0a1722}.image-gallery-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.image-gallery-heading h3{margin:0;color:#e4f2f7;font-size:16px}.image-gallery-heading p{margin:6px 0;color:#91a9b8;font-size:12px}.commons-status{min-height:1.4em;margin:8px 0;color:#9fd8d7;font-size:12px}.commons-results{display:grid;gap:10px}.commons-result{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;overflow:hidden;border:1px solid #244255;border-radius:10px;background:#102231}.commons-preview-link{display:grid;min-height:120px;place-items:center;background:#08131d}.commons-preview-link img{width:100%;height:145px;object-fit:contain}.commons-result-info{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px;color:#c6d8e1;font-size:12px}.commons-result-info strong{color:#f0f7fa;font-size:13px}.commons-result-info a{color:#65d4d1}.commons-result-info .button{margin-top:5px}.restricted-result{grid-template-columns:42px 1fr;align-items:center;padding:8px 12px}.rights-mark{display:grid;width:36px;height:36px;place-items:center;border:1px solid #694f37;border-radius:50%;color:#e5bc7b;font-size:20px}.page-footer{margin:34px 0 0;padding:18px 2px;border-top:1px solid #223c4e;color:#839bab;font-size:12px}@media(max-width:800px){.atlas-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-card{min-height:155px;padding:17px}.mode-icon{font-size:32px}.toolbar{flex-direction:column}.mode-toolbar{align-items:flex-start;flex-direction:column}.mode-toolbar input{width:100%}}@media(max-width:480px){.wrap{padding:15px 12px 30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.art{height:120px;font-size:56px}.body{padding:11px}.name{font-size:15px}.desc{font-size:12px}.atlas-filters{grid-template-columns:1fr}.mode-grid{grid-template-columns:1fr}.mode-card{min-height:125px}.commons-result{grid-template-columns:1fr}.commons-preview-link img{height:180px}.image-gallery-heading{flex-direction:column}.image-gallery-heading .button{width:100%}.panel .art{height:180px}.details{padding:15px}}
+		.image-review-check{display:flex;align-items:flex-start;gap:8px;padding:8px 0;color:#c6d8e1;line-height:1.45;cursor:pointer}.image-review-check input{flex:0 0 auto;margin:2px 0 0;accent-color:#17a2a3}.commons-result-info .button:disabled{opacity:.45;cursor:not-allowed}.dragon-placeholder{position:absolute;z-index:1;inset:5%;width:90%;height:90%;overflow:visible;filter:drop-shadow(0 8px 8px #0008)}.placeholder-wing{fill:#167e8b}.placeholder-body{fill:#36b9bb}.placeholder-tail{fill:#238e9b}.placeholder-wing-detail,.placeholder-limb,.placeholder-horn{fill:none;stroke:#a8f4e4;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.placeholder-eye{fill:#eafff8}.art-caption{position:absolute;z-index:3;right:7px;bottom:6px;padding:3px 6px;border-radius:4px;background:#06111dd9;color:#b9d1dd;font:9px/1.2 system-ui,sans-serif}.dragon-thumb{position:relative;display:inline-block;flex:0 0 58px;width:58px;height:48px;overflow:hidden;border:1px solid #31566a;border-radius:8px;background:radial-gradient(circle,var(--wash),#0b1722 78%);vertical-align:middle}.dragon-thumb img{width:100%;height:100%;object-fit:contain;padding:2px}
+	</style>
+<style>
+	.image-unavailable{position:relative;z-index:1;display:grid;place-items:center;gap:6px;width:100%;height:100%;padding:12px;color:#b8cbd7;text-align:center;font:12px/1.35 system-ui,sans-serif}
+	.image-unavailable-icon{display:grid;width:44px;height:44px;place-items:center;border:1px solid #62c7c34a;border-radius:50%;font-size:22px}
+	.dragon-thumb .image-unavailable{padding:3px;font-size:8px}.dragon-thumb .image-unavailable-icon{width:24px;height:24px;font-size:12px}
+	.record-badge{display:inline-block;margin:7px 5px 0 0;padding:4px 8px;border:1px solid #31596a;border-radius:3px;background:#142b38;color:#83d7d2;font-size:10px;font-weight:700}
+	.species-links{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+	.species-links button,.quality-report button{border:1px solid #31566a;border-radius:4px;padding:7px 9px;background:#132b3b;color:#c5e0eb;font:inherit;cursor:pointer}
+	.quality-report{margin:12px 0;padding:12px 15px;border:1px solid #244153;border-radius:5px;background:#0c1a27;color:#cfdee6}
+	.quality-report summary{font-weight:750;cursor:pointer}
+	.quality-report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:12px 0}
+	.quality-report-grid div{padding:9px;border:1px solid #223d50;border-radius:4px;background:#102131}
+	.quality-report-grid strong{display:block;font-size:18px}
+	.quality-report p{margin:8px 0;color:#91a9b8;font-size:12px;line-height:1.45}
+	.quality-report a,.commons-preview-link{color:#65d4d1}
+	.commons-preview-link{gap:7px;text-align:center;text-decoration:none;font:12px/1.4 system-ui,sans-serif}
+	.commons-preview-link span:first-child{font-size:24px}
+	.rights-evidence{width:min(360px,100%);padding:8px;border:1px solid #31566a;border-radius:6px;background:#0a1722;color:#c6d8e1}
+	.rights-evidence:focus{outline:2px solid #17a2a3}
+	body.menu-open{overflow:hidden}
+	.wrap>header{position:sticky;top:0;z-index:25;padding:8px 0;background:rgba(7,17,29,.94);backdrop-filter:blur(8px)}
+	.menu-toggle{margin-left:auto;width:48px;height:48px;border:1px solid #39c9c4;border-radius:50%;background:radial-gradient(circle,#174653,#0b1927 72%);box-shadow:0 0 18px #25c6c455;color:#d8ffff;font-size:23px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+	.menu-toggle:hover{transform:rotate(-8deg) scale(1.05);box-shadow:0 0 26px #25c6c488}
+	.menu-backdrop{position:fixed;inset:0;z-index:30;background:#02070dcc;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s .25s}
+	.menu-backdrop.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s,visibility 0s}
+	.side-menu{position:fixed;z-index:31;inset:0 auto 0 0;width:min(360px,88vw);padding:20px;background:#0b1724;border-right:1px solid #245064;box-shadow:20px 0 55px #0008;transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;overflow-y:auto}
+	.side-menu.open{transform:translateX(0);visibility:visible;transition:transform .28s ease,visibility 0s}
+	.drawer-heading{display:flex;align-items:center;gap:12px;padding:4px 0 18px;border-bottom:1px solid #223c4e}
+	.drawer-heading .logo{font-size:30px}
+	.drawer-heading strong,.drawer-heading small{display:block}
+	.drawer-heading small,.drawer-note{color:#8faaba;font-size:12px}
+	.drawer-heading .close{position:static;margin-left:auto}
+	.drawer-progress{margin:18px 0;padding:13px;border:1px solid #25485b;border-radius:10px;background:#102333}
+	.drawer-progress strong{font-size:18px}.drawer-progress>span{float:right;color:#75d8d0}
+	.drawer-progress small{display:block;margin-top:8px;color:#a8bdc9}
+	.progress-track{height:7px;margin-top:10px;border-radius:8px;background:#203949;overflow:hidden}
+	.progress-track span{display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#188d9c,#69ede0);transition:width .3s}
+	.drawer-nav{display:grid;gap:6px;margin-top:18px}
+	.drawer-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#d5e6ee;text-align:left;font:inherit;cursor:pointer}
+	.drawer-nav button:hover,.drawer-nav button[aria-current="page"]{border-color:#28616d;background:#112c3b;color:#78e3dc}
+	.drawer-note{margin-top:20px;line-height:1.55}
+	.catalog-tabs{display:flex;gap:8px;margin:0 0 14px;padding:5px;border:1px solid #203e50;border-radius:10px;background:#0a1824}
+	.catalog-tabs button{flex:1;padding:10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#adc4d0;font:inherit;cursor:pointer}
+	.catalog-tabs button[aria-current="page"]{border-color:#287c82;background:#143745;color:#9af3e9}
+	.discovery-note{padding:12px 14px;border:1px solid #357579;border-radius:8px;background:#0d252d;color:#b9e8e4;line-height:1.5}
+	.locked-card .art{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,#163746,#0a1723 68%)}
+	.species-silhouette{font-size:92px;line-height:1;filter:grayscale(1) brightness(0);opacity:.38;transform:scaleX(1.2)}
+	.species-question{position:absolute;display:grid;place-items:center;width:34px;height:34px;border:1px solid #7ddbd4;border-radius:50%;background:#102632;color:#c5ffff;font-weight:800}
+	.locked-card .body{display:grid;gap:9px}
+	.discovery-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 22px}
+	.discovery-stat{padding:15px;border:1px solid #214356;border-radius:9px;background:linear-gradient(145deg,#102535,#0a1722)}
+	.discovery-stat strong{display:block;color:#9bf0e8;font-size:22px}
+	.discovery-stat span{color:#a7bdc9;font-size:12px}
+	.discovery-toast{position:fixed;z-index:50;left:50%;top:16px;width:min(460px,calc(100% - 28px));padding:16px;border:1px solid #48dfca;border-radius:12px;background:linear-gradient(135deg,#102d37,#0b1725);box-shadow:0 12px 45px #000b,0 0 25px #29d9cc44;color:#e3fffb;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,-150%);transition:transform .35s ease,opacity .35s}
+	.discovery-toast.show{opacity:1;transform:translate(-50%,0);animation:discovery-pulse 1.4s ease-in-out}
+	.discovery-toast-profile{display:grid;grid-template-columns:125px 1fr;gap:12px;align-items:center;margin:10px 0;text-align:left}
+	.discovery-toast-profile .art{height:100px;border-radius:7px}.discovery-toast-profile h3{margin:0;color:#9af3e9}.discovery-toast-profile p{margin:5px 0;font-size:12px;line-height:1.4}.discovery-toast-profile small{color:#8ed8d3}
+	@keyframes discovery-pulse{0%,100%{box-shadow:0 12px 45px #000b,0 0 20px #29d9cc44}50%{box-shadow:0 12px 45px #000b,0 0 38px #29d9cc99}}
+	.location-panel{margin:16px 0;padding:16px;border:1px solid #29485a;border-radius:10px;background:#0d1d2b}
+	.location-panel h2{margin:0 0 6px}.location-panel p{color:#a7bac6;font-size:13px;line-height:1.5}
+	.location-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+	.location-controls select{flex:1;min-width:190px;padding:10px;border:1px solid #31566a;border-radius:6px;background:#0b1722;color:#d8e7ed}
+	.saved-locations{padding-left:20px;color:#c5dbe4}
+	.saved-locations li{margin:7px 0;font-size:13px}
+	.map-separation-note{padding:10px 13px;border-left:3px solid #59cfc5;background:#0d1d2b;color:#a9c2ce;font-size:13px;line-height:1.5}
+	.card-open{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+	.card-open:focus-visible{outline:2px solid #57d8d1;outline-offset:3px;border-radius:8px}
+	#discoveryStatus{display:block;margin-top:6px;color:#ffb6a8}
+	@media(max-width:700px){.catalog-tabs{flex-direction:column}.location-controls>*{width:100%}.menu-toggle{width:43px;height:43px}.side-menu{padding:16px}.discovery-toast-profile{grid-template-columns:90px 1fr}.discovery-toast-profile .art{height:85px}}
+</style>
+<style>
+	.worldmap-intro{margin:8px 0 16px}.worldmap-intro h2{margin:3px 0;color:#e8f4fa;font-size:clamp(23px,3vw,34px)}.worldmap-intro p{max-width:850px;margin:6px 0;color:#9fb6c3;line-height:1.55}.map-eyebrow{color:#70d1cb;font-size:10px;font-weight:800;letter-spacing:.16em}
+	.worldmap-toolbar{display:grid;grid-template-columns:minmax(210px,1.3fr) repeat(2,minmax(150px,.7fr)) minmax(210px,1fr);gap:10px;align-items:end;margin:16px 0;padding:13px;border:1px solid #244153;border-radius:13px;background:#0b1723}.map-search-field,.map-select-field{display:grid;gap:6px;color:#9eb4c2;font-size:11px;font-weight:750}.map-search-field input,.map-select-field select{width:100%;min-width:0;padding:10px 12px;border:1px solid #294257;border-radius:8px;background:#0d1b29;color:#e3edf5;font:inherit}.map-layer-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:39px;color:#bed0d9;font-size:11px}.map-layer-controls label{display:flex;align-items:center;gap:5px;white-space:nowrap}.map-layer-controls input{accent-color:#42c8be}
+	.map-layout{grid-template-columns:minmax(0,1.7fr) minmax(280px,.65fr);gap:14px}.map-stage{min-width:0}.map-stage-toolbar{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid #29495b;border-bottom:0;border-radius:12px 12px 0 0;background:#0d1d2b}.map-zoom-controls{display:flex;align-items:center;gap:8px}.map-zoom-controls span{min-width:45px;color:#c3d6df;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}.map-control-button{display:grid;min-width:35px;height:34px;place-items:center;border:1px solid #36596b;border-radius:7px;background:#122a3a;color:#def2f2;font:700 19px/1 system-ui,sans-serif;cursor:pointer}.map-control-button:hover,.map-control-button:focus-visible{border-color:#50c9c4;background:#173847;outline:2px solid #50c9c455}.map-reset-button{margin-left:auto;padding:0 12px;font-size:11px}.map-compass-badge{display:grid;width:34px;height:34px;place-items:center;border:1px solid #78694a;border-radius:50%;background:#e8d9ae;color:#4f4837;font:800 11px Georgia,serif}
+	.map-canvas{position:relative;width:100%;height:clamp(390px,58vw,720px);min-height:390px;overflow:hidden;border:1px solid #476276;border-radius:0 0 12px 12px;background:#17394b;box-shadow:inset 0 0 28px #06131c99;touch-action:none;cursor:grab}.map-canvas.is-dragging{cursor:grabbing}.dragon-map{display:block;width:100%;height:100%;min-height:0;user-select:none}.map-island>path:first-child{fill:url(#mapLand);stroke:#594d36;stroke-width:4;filter:url(#islandShadow);vector-effect:non-scaling-stroke}.map-island-cold>path:first-child{fill:url(#mapLandCold)}.map-island-glow>path:first-child{fill:#b6cba8}.map-island-book>path:first-child{fill:#d7c59d}.map-island .island-shore{fill:none;stroke:#f4e9c9;stroke-width:2;stroke-dasharray:3 5;opacity:.72;vector-effect:non-scaling-stroke}.map-contour,.map-river,.map-tide-lines{fill:none;stroke:#8d896d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65;vector-effect:non-scaling-stroke}.map-river{stroke:#4d8990;stroke-width:3}.map-tide-lines{stroke:#9dd6cb;stroke-width:2;stroke-dasharray:2 10;opacity:.46}.map-route{fill:none;stroke:#e0bb7a;stroke-width:2;stroke-dasharray:5 10;opacity:.48;vector-effect:non-scaling-stroke}.map-region-label{fill:#473d2a;font:700 13px Georgia,serif;letter-spacing:1.1px;paint-order:stroke;stroke:#eee4c9;stroke-width:4px;stroke-linejoin:round}.map-sea-label{fill:#c0d8c8;font:italic 18px Georgia,serif;letter-spacing:3px;opacity:.72}.map-compass{fill:none;stroke:#e7d8ac;stroke-width:2.5}.map-compass text{fill:#f1e4be;text-anchor:middle;font:800 14px Georgia,serif}.map-cloud{fill:#e2eee5;opacity:.17;pointer-events:none;animation:map-cloud-drift 52s linear infinite}.cloud-one{transform:translate(220px,105px)}.cloud-two{transform:translate(730px,520px);animation-duration:68s;animation-direction:reverse}.map-place-marker,.map-dragon-marker{cursor:pointer;outline:none}.map-place-marker .marker-halo{fill:#f4e6bb;stroke:#6f5131;stroke-width:3;vector-effect:non-scaling-stroke}.map-place-marker .marker-dot{fill:#9d5a39;stroke:#fff1cf;stroke-width:2;vector-effect:non-scaling-stroke}.map-place-marker text{fill:#402f1d;font:700 12px Georgia,serif;paint-order:stroke;stroke:#f2e7ca;stroke-width:4px;stroke-linejoin:round}.map-place-marker:hover .marker-halo,.map-place-marker.selected .marker-halo,.map-place-marker:focus .marker-halo{stroke:#54d3ce;stroke-width:5}.map-place-marker.locked text{display:none}.map-place-marker.locked .marker-dot{fill:#62727b}.map-dragon-marker .dragon-marker-ring{fill:#0c1b27;stroke:var(--marker-color,#78d6cd);stroke-width:3;vector-effect:non-scaling-stroke}.map-dragon-marker text{fill:#f3f5e8;text-anchor:middle;dominant-baseline:central;font:800 12px system-ui,sans-serif}.map-fog-shape{fill:#263b48;opacity:.78;stroke:#809396;stroke-width:2;stroke-dasharray:6 8;vector-effect:non-scaling-stroke}.map-fog-pattern{fill:url(#mapFogPattern);opacity:.52;pointer-events:none}.map-fog-label{fill:#d5e0dc;text-anchor:middle;font:italic 12px Georgia,serif;letter-spacing:1px;pointer-events:none}.map-place-layer.hidden-layer,.map-dragon-layer.hidden-layer,.map-fog-layer.hidden-layer{display:none}.map-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 4px;color:#a8bec8;font-size:10px}.map-legend span{display:inline-flex;align-items:center;gap:5px}.map-legend i{display:inline-block;width:11px;height:11px;border:1px solid #8da49e;border-radius:50%}.legend-settlement{background:#a25e39}.legend-nest{background:#47bfc1}.legend-mountain{background:#d8d0b1}.legend-forest{background:#587765}.legend-volcano{background:#c56c48}.legend-fog{background:#52636d}
+	.map-panel{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding:16px;border:1px solid #294759;border-radius:12px;background:#0c1a27}.map-location-details{padding:1px 0 12px;border-bottom:1px solid #294153}.map-location-details h2{margin:4px 0 8px;font-size:22px}.map-location-details p{color:#adbfcb;font-size:13px;line-height:1.55}.map-facts{display:grid;gap:7px;margin:10px 0}.map-facts div{padding:8px 10px;border:1px solid #20394a;border-radius:7px;background:#102131}.map-facts dt{color:#8eabba;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.map-facts dd{margin:3px 0 0;color:#e0edf3;font-size:12px}.map-source-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.map-source-links a{color:#71d3d0;font-size:11px}.map-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.map-actions button{padding:8px 10px;font-size:11px}.map-region-list{display:grid;grid-template-columns:1fr;gap:6px;max-height:250px;overflow:auto;margin:8px 0 16px}.map-region-button{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #294557;border-radius:7px;padding:8px 10px;background:#102333;color:#cfdee6;text-align:left;font:inherit;font-size:12px;cursor:pointer}.map-region-button[aria-pressed=true]{border-color:#32aaa9;background:#12343d}.map-region-button small{color:#94aab6;font-size:10px;text-align:right}.map-list-heading{margin:13px 0 7px}.map-list-heading h3{margin:0;color:#e1edf2;font-size:14px}.map-dragon-list{display:grid;gap:6px;max-height:250px;overflow:auto}.map-dragon{display:flex;align-items:center;gap:9px;width:100%;border:1px solid #1e384a;border-radius:7px;padding:7px;background:#102131;color:#dceaf1;text-align:left;font:inherit;cursor:pointer}.map-dragon:hover{background:#173340}.map-dragon span:first-child{font-size:12px}.map-dragon small{display:block;color:#94aab6}.map-empty{padding:10px;color:#94aab6;font-size:12px}.map-status-pill{display:inline-flex;margin:5px 0;padding:4px 8px;border:1px solid #315c65;border-radius:99px;background:#102a31;color:#81d5ce;font-size:10px;font-weight:750}.map-separation-note{margin-top:12px}
+	#mapViewport .map-place-marker.locked~.map-fog-layer{pointer-events:none}.location-panel{margin-top:18px;padding:16px;border:1px solid #274354;border-radius:12px;background:#0c1a27}.location-panel h2{margin:0;color:#e8f4fa;font-size:18px}.location-panel p{color:#9fb6c3;font-size:13px;line-height:1.5}.location-panel .saved-locations{padding-left:20px;color:#c7d7de}.location-panel .saved-locations li{overflow-wrap:anywhere}
+	@keyframes map-cloud-drift{from{transform:translateX(-140px)}to{transform:translateX(220px)}}@media(prefers-reduced-motion:reduce){.map-cloud{animation:none}}
+	@media(max-width:1050px){.worldmap-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.map-layout{grid-template-columns:1fr}.map-panel{position:static;max-height:none}.map-region-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+	@media(max-width:600px){.worldmap-toolbar{grid-template-columns:1fr}.map-layer-controls{justify-content:space-between}.map-canvas{height:66vh;min-height:340px}.map-stage-toolbar{gap:6px;padding:6px}.map-control-button{min-width:32px;height:32px}.map-reset-button{padding:0 8px;font-size:10px}.map-legend{gap:7px 10px}.map-region-list{grid-template-columns:1fr}.map-location-details h2{font-size:19px}}
+</style>
+<style>
+	.map-fog-layer{pointer-events:none}.map-place-marker.locked text:first-of-type{display:block}.map-place-marker.locked text:nth-of-type(2){display:none}.map-tide-lines{stroke-dasharray:3 10;animation:map-tide 28s linear infinite}.map-fog-shape.fog-clearing,.map-fog-pattern.fog-clearing{animation:map-fog-withdraw 1.3s ease-out forwards}
+	.cloud-one{animation-name:map-cloud-one}.cloud-two{animation-name:map-cloud-two}@keyframes map-cloud-one{from{transform:translate(-120px,105px)}to{transform:translate(1200px,105px)}}@keyframes map-cloud-two{from{transform:translate(1220px,520px)}to{transform:translate(-120px,520px)}}
+	@keyframes map-tide{to{stroke-dashoffset:-260}}@keyframes map-fog-withdraw{to{opacity:0;stroke-width:0}}@media(prefers-reduced-motion:reduce){.map-cloud,.map-tide-lines,.map-fog-shape.fog-clearing,.map-fog-pattern.fog-clearing{animation:none}}
+</style>
+</head>
+<body>
+	<main class="wrap">
+		<header><span class="logo">🐉</span><span>DRAGON EXPLORER</span><span class="muted">· Drachen entdecken</span><button class="menu-toggle" id="menuToggle" aria-label="Seitenmenü öffnen" aria-expanded="false">🐉</button></header>
+		<div class="menu-backdrop" id="menuBackdrop"></div>
+		<aside class="side-menu" id="sideMenu" aria-label="Hauptnavigation" aria-hidden="true">
+			<div class="drawer-heading"><span class="logo">🐉</span><div><strong>DRAGON EXPLORER</strong><small>Feldführer</small></div><button class="close" id="closeMenu" aria-label="Menü schließen">✕</button></div>
+			<div class="drawer-progress"><strong id="drawerLevel">Level 1</strong><span id="drawerXp">0 XP</span><div class="progress-track"><span id="drawerProgress"></span></div><small id="drawerDiscoveries">0 Arten entdeckt</small></div>
+			<nav class="drawer-nav">
+				<button data-mode="home">⌂ <span>Startseite</span></button>
+				<button data-mode="dex">📖 <span>Drachen-Dex &amp; Arten</span></button>
+				<button data-mode="species">✦ <span>Drachenarten entdecken</span></button>
+				<button data-mode="discoveries">✓ <span>Meine Entdeckungen</span></button>
+				<button data-mode="ranking">🏆 <span>Ranking</span></button>
+				<button data-mode="map">🗺️ <span>Karte</span></button>
+				<button data-mode="settings">⚙️ <span>Einstellungen</span></button>
+			</nav>
+			<p class="drawer-note">Scan-Erkennung ist noch nicht implementiert. Entdeckungen werden vorerst manuell bestätigt.</p>
+		</aside>
+		<section class="hero" id="homeScreen"><h1>Dein Drachen-Explorer</h1><p>Scanne, entdecke Arten und erkunde die Karte.</p>
+			<div class="mode-grid">
+				<button class="mode-card scan-mode-card" id="homeScan"><span class="mode-icon">⌖</span><strong>SCAN</strong><span>Kamera öffnen · Erkennung noch nicht implementiert</span></button>
+				<button class="mode-card" data-mode="species"><span class="mode-icon">🧭</span><strong>DRACHENARTEN ENTDECKEN</strong><span>Unentdeckte Arten als Silhouetten finden und manuell registrieren.</span></button>
+				<button class="mode-card" data-mode="map"><span class="mode-icon">🗺️</span><strong>Interaktive Karte</strong><span>Erkunde die Gebiete und öffne die Drachen-Steckbriefe direkt auf der Karte.</span></button>
+				<button class="mode-card hidden" id="installApp"><span class="mode-icon">📲</span><strong>ALS APP INSTALLIEREN</strong><span>Dragon Explorer zum Startbildschirm hinzufügen.</span></button>
+			</div>
+		</section>
+		<section id="modeScreen" class="hidden">
+			<section class="hero mode-hero"><h1 id="modeTitle"></h1><p id="modeDescription"></p></section>
+			<div id="libraryMode">
+				<nav class="catalog-tabs" aria-label="Drachenverzeichnis">
+					<button data-mode="species">Drachenarten entdecken</button>
+					<button data-mode="dex">Vollständiger Drachen-Dex</button>
+				</nav>
+				<p class="discovery-note hidden" id="speciesDiscoverNote">Unentdeckte Arten bleiben anonym. Mit „Manuell entdeckt“ bestätigst du selbst einen Fund; der Scan erkennt Drachen noch nicht. <span id="discoveryStatus" role="status"></span></p>
+				<section class="toolbar" id="dexToolbar" aria-label="Dex durchsuchen"><input id="search" type="search" placeholder="Name, Art, Fähigkeit oder Farbe suchen …" aria-label="Dex durchsuchen"><select id="filter" aria-label="Nach Klasse filtern"><option value="Alle">Alle Klassen</option></select><select id="recordTypeFilter" aria-label="Nach Eintragsart filtern"><option value="all">Alle Einträge</option><option value="species">Drachenarten</option><option value="individual">Benannte Drachen</option></select></section>
+				<section class="atlas-filters" aria-label="Weitere Drachenfilter">
+					<label class="filter-field"><span>Universum</span><select id="mediumFilter"><option value="all">Alle Medien</option><option value="film">Kinofilme / Realfilm</option><option value="series">Serien</option><option value="book">Bücher</option><option value="special">Kurzfilme / Specials</option></select></label>
+					<label class="filter-field"><span>Drachenart</span><select id="speciesFilter"><option value="all">Alle Drachenarten</option></select></label>
+					<label class="filter-field"><span>Fähigkeit / Element</span><select id="abilityFilter"><option value="all">Alle Fähigkeiten</option></select></label>
+					<label class="filter-field"><span>Aussehensfarbe</span><select id="colorFilter"><option value="all">Alle Farben</option></select></label>
+					<label class="filter-field"><span>Bildlizenz</span><select id="licenseFilter"><option value="all">Alle Lizenzstände</option><option value="free">Freie Lizenz gefunden</option><option value="cc-by">CC BY</option><option value="cc-by-sa">CC BY-SA</option><option value="cc0">CC0</option><option value="public-domain">Public Domain</option><option value="pending">Wartet auf Sichtbestätigung</option><option value="restricted">Andere / eingeschränkte Lizenz</option><option value="unknown">Lizenz ungeklärt</option><option value="noResults">Keine passenden Commons-Treffer</option><option value="none">Noch nicht bei Commons gesucht</option></select></label>
+				</section>
+				<p class="filter-note">Ein Bild erscheint nur mit geprüfter Dateilizenz, Drachen-only-Sichtprüfung und geklärten Rechten am Franchise-Design. Die geprüfte <a href="https://commons.wikimedia.org/wiki/Category:Toothless" target="_blank" rel="noopener noreferrer">Commons-Kategorie Toothless</a> enthält Cosplay-, Figuren-/Statue- und Plüschaufnahmen, die deinen Bildregeln nicht entsprechen. Deshalb werden keine davon und keine Ersatzillustration angezeigt.</p>
+				<div class="heading"><h2 id="catalogHeading">Drachenverzeichnis</h2><span class="muted" id="count"></span></div>
+				<details class="quality-report" id="qualityReport"><summary>Datenbank-Prüfbericht</summary><div id="qualityReportBody"></div></details>
+				<section class="grid" id="grid" aria-live="polite"></section>
+				<p class="source-credit"><strong id="databaseTitle"></strong> · <span id="databaseVersion"></span> · <span id="databaseSource"></span><br>Artenlisten: <a href="https://www.jetpunk.com/" target="_blank" rel="noopener noreferrer">JetPunk</a> und <a href="https://drachenzahmen-leicht-gemacht.fandom.com/de/wiki/Kategorie:Drachenarten" target="_blank" rel="noopener noreferrer">Drachenzähmen leicht gemacht Wiki</a>. Einträge ohne recherchierte Detailangaben sind entsprechend markiert. Bildlizenzen werden einzeln aus den Commons-Dateiangaben gelesen.</p>
+			</div>
+			<section id="rankingMode" class="hidden">
+				<div class="heading"><h2>Mein Favoriten-Ranking</h2><span class="muted">Wird auf diesem Gerät gespeichert</span></div>
+				<ol class="rank" id="ranking" aria-label="Mein Favoriten-Ranking"></ol>
+				<div class="rank-mode-actions"><button class="button secondary" data-mode="dex">Zum Drachen-Dex</button></div>
+			</section>
+			<section id="discoveryMode" class="hidden">
+				<div class="heading"><h2>Meine Entdeckungen</h2><span class="muted" id="discoveryCount"></span></div>
+				<div class="discovery-summary" id="discoverySummary"></div>
+				<div class="heading"><h3>Zuletzt entdeckte Arten</h3></div>
+				<section class="grid" id="discoveryGrid" aria-live="polite"></section>
+				<button class="button secondary" data-mode="species">Weitere Drachenarten suchen</button>
+			</section>
+			<section id="mapMode" class="hidden">
+				<div class="worldmap-intro"><span class="map-eyebrow">DRAGON EXPLORER · WELTATLAS</span><h2>Die bekannte Drachenwelt</h2><p>Eine eigenständige, schematische Fantasy-Karte. Inselpositionen, Routen und Landschaftsdetails sind illustrativ – keine offiziellen Koordinaten oder maßstabsgetreue Rekonstruktion.</p></div>
+				<section class="worldmap-toolbar" aria-label="Kartenansicht steuern">
+					<label class="map-search-field"><span>Ort oder Drache suchen</span><input id="mapSearch" type="search" placeholder="Berk, Vanaheim, Ohnezahn …" aria-label="Ort oder Drache suchen"></label>
+					<label class="map-select-field"><span>Ansicht</span><select id="mapViewMode" aria-label="Kartenmodus"><option value="world">Weltansicht</option><option value="island">Inselansicht</option><option value="dragons">Drachenansicht</option><option value="explorer">Entdeckeransicht</option><option value="secrets">Geheimnisansicht</option><option value="history">Historische Ansicht</option></select></label>
+					<label class="map-select-field"><span>Kontinuität</span><select id="mapContinuity" aria-label="Medienkontinuität"><option value="all">Alle Kontinuitäten</option><option value="film">Filmwelt</option><option value="series">Serienwelt</option><option value="book">Buchwelt · separat</option></select></label>
+					<div class="map-layer-controls" aria-label="Kartenebenen">
+						<label><input type="checkbox" data-map-layer="places" checked> Orte</label>
+						<label><input type="checkbox" data-map-layer="dragons" checked> Drachen</label>
+						<label><input type="checkbox" data-map-layer="fog" checked> Entdeckungsnebel</label>
+					</div>
+				</section>
+				<p class="map-separation-note"><strong>Fiktive Welt:</strong> Bekannte Ortsnamen sind nach Film-, Serien- oder Buchkontinuität getrennt; die relative Lage ist nicht kanonisch. <strong>Reale Fundorte:</strong> GPS-Punkte bleiben separat und werden nicht auf diese Fantasy-Karte gesetzt.</p>
+				<div class="map-layout">
+					<div class="map-stage">
+						<div class="map-stage-toolbar"><div class="map-zoom-controls"><button class="map-control-button" id="mapZoomOut" aria-label="Herauszoomen">−</button><span id="mapZoomLevel">100%</span><button class="map-control-button" id="mapZoomIn" aria-label="Heranzoomen">+</button></div><button class="map-control-button map-reset-button" id="mapResetView">Zur Weltübersicht</button><span class="map-compass-badge" aria-label="Norden">N ↑</span></div>
+						<div class="map-canvas" id="mapViewport">
+						<svg class="dragon-map" id="dragonWorldMap" viewBox="0 0 1200 800" role="application" aria-labelledby="mapSvgTitle mapSvgDescription">
+							<title id="mapSvgTitle">Schematische Fantasy-Weltkarte von Dragon Explorer</title>
+							<desc id="mapSvgDescription">Eine eigenständige, interaktive Archipelkarte mit gezeichneten Inseln, Wäldern, Bergen, Vulkanen und Höhlen. Die Lage der Orte ist nicht kanonisch.</desc>
+							<defs>
+								<linearGradient id="mapSea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17394b"/><stop offset=".52" stop-color="#1b5261"/><stop offset="1" stop-color="#102d42"/></linearGradient>
+								<linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7d8ac"/><stop offset="1" stop-color="#b9b386"/></linearGradient>
+								<linearGradient id="mapLandCold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e4d7"/><stop offset="1" stop-color="#a8b8b0"/></linearGradient>
+								<pattern id="mapWaves" width="66" height="38" patternUnits="userSpaceOnUse"><path d="M4 20q11-8 22 0t22 0" fill="none" stroke="#8bc3bb" stroke-opacity=".18" stroke-width="1.5"/><circle cx="56" cy="8" r="1.2" fill="#d2c99e" opacity=".3"/></pattern>
+								<pattern id="mapFogPattern" width="72" height="60" patternUnits="userSpaceOnUse"><path d="M-10 42q19-22 40 0t40 0M-8 20q20-18 40 0t40 0" fill="none" stroke="#d7e4dc" stroke-opacity=".22" stroke-width="8"/></pattern>
+								<filter id="islandShadow" x="-25%" y="-25%" width="150%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+								<symbol id="mapMountain" viewBox="0 0 54 46"><path d="M3 42 21 7l9 15 8-12 13 32z" fill="#d8d0b1" stroke="#746849" stroke-width="2"/><path d="m16 17 5-10 7 11-7-3-4 5m13 8 7-16 7 15-7-4-4 8" fill="#f3ecd5" stroke="#8c8062" stroke-width="1.4"/></symbol>
+								<symbol id="mapTree" viewBox="0 0 30 42"><path d="m15 2 12 18h-7l8 13H2l8-13H3z" fill="#587765" stroke="#3d5a50" stroke-width="1.7"/><path d="M15 31v9" stroke="#715e40" stroke-width="3"/></symbol>
+								<symbol id="mapVolcano" viewBox="0 0 72 62"><path d="M4 56 24 22l8 8L44 8l24 48z" fill="#85765a" stroke="#524c3e" stroke-width="2"/><path d="m38 20 6-12 7 14-7-4z" fill="#c56c48"/><path d="M44 7q13-9 19 2" fill="none" stroke="#a9b5b0" stroke-width="5" stroke-linecap="round" opacity=".7"/></symbol>
+								<symbol id="mapCave" viewBox="0 0 48 32"><path d="M3 29q4-23 21-24t21 24z" fill="#4a493d" stroke="#6b654e" stroke-width="2"/><path d="M14 29q1-12 10-13t11 13z" fill="#132c37"/><path d="M8 26q6-5 12 0m17-1q4-4 8 0" fill="none" stroke="#d4c397" stroke-width="1.5"/></symbol>
+								<symbol id="mapLake" viewBox="0 0 48 30"><path d="M3 15q10-14 22-10 15-6 21 9-5 15-22 12Q8 31 3 15z" fill="#6ba6a2" stroke="#3f7d7d" stroke-width="2"/><path d="M12 14q8-5 16 0t13 0" fill="none" stroke="#d1e1cc" stroke-width="1.5" opacity=".8"/></symbol>
+							</defs>
+							<rect width="1200" height="800" fill="url(#mapSea)"/><rect width="1200" height="800" fill="url(#mapWaves)"/>
+							<g class="map-cloud cloud-one" aria-hidden="true"><path d="M0 0q20-22 42-4 16-24 34-2 22-7 30 11H2z"/></g><g class="map-cloud cloud-two" aria-hidden="true"><path d="M0 0q18-17 34-2 12-20 30-1 18-6 28 11H1z"/></g>
+							<g class="map-tide-lines" aria-hidden="true"><path d="M80 118q60-22 120 0t120 0m-78 27q46-18 92 0t92 0M725 144q55-20 110 0t110 0m-62 28q45-16 90 0t90 0M875 565q46-18 92 0t92 0m-101 28q45-16 90 0t90 0"/></g>
+							<g id="mapScene">
+								<path class="map-route" d="M140 550C235 420 340 493 438 362s164-35 239-120 162 44 214 118 105 93 183 76"/>
+								<g class="map-island" data-island-shape="berk"><path d="M270 338q-30-29-12-68l26-37q28-24 62-14l39-19 44 22 13 40-20 33-33 9-22 37-41 19-40-7z"/><path class="island-shore" d="M270 338q-30-29-12-68l26-37q28-24 62-14l39-19 44 22 13 40-20 33-33 9-22 37-41 19-40-7z"/></g>
+								<g class="map-island map-island-cold" data-island-shape="edge"><path d="M535 335q-22-28-2-55l29-34 39-9 27 21 36 2 20 31-17 36-33 14-22 30-40 4-24-17z"/><path class="island-shore" d="M535 335q-22-28-2-55l29-34 39-9 27 21 36 2 20 31-17 36-33 14-22 30-40 4-24-17z"/></g>
+								<g class="map-island" data-island-shape="outcast"><path d="M150 232q-15-24 5-47l24-27 42-8 34 15 11 28-17 29-36 11-27 24-28-4z"/><path class="island-shore" d="M150 232q-15-24 5-47l24-27 42-8 34 15 11 28-17 29-36 11-27 24-28-4z"/></g>
+								<g class="map-island" data-island-shape="berserker"><path d="M806 226q-15-27 7-51l25-23 34 8 36 1 21 30-12 32-28 17-13 31-40 8-28-22z"/><path class="island-shore" d="M806 226q-15-27 7-51l25-23 34 8 36 1 21 30-12 32-28 17-13 31-40 8-28-22z"/></g>
+								<g class="map-island map-island-cold" data-island-shape="valka"><path d="M483 151q-24-20-10-46l23-31 40-11 34 16 13 32-18 30-32 10-18 27-26-10z"/><path class="island-shore" d="M483 151q-24-20-10-46l23-31 40-11 34 16 13 32-18 30-32 10-18 27-26-10z"/></g>
+								<g class="map-island" data-island-shape="vanaheim"><path d="M923 464q-25-24-8-53l27-31 45 1 31 17 30-4 28 25-12 39-31 21-38 2-27 23-34-13z"/><path class="island-shore" d="M923 464q-25-24-8-53l27-31 45 1 31 17 30-4 28 25-12 39-31 21-38 2-27 23-34-13z"/></g>
+								<g class="map-island map-island-glow" data-island-shape="hidden"><path d="M715 593q-24-21-9-47l29-28 41 4 28 18 34 7 12 34-24 28-40 4-23 20-34-15z"/><path class="island-shore" d="M715 593q-24-21-9-47l29-28 41 4 28 18 34 7 12 34-24 28-40 4-23 20-34-15z"/></g>
+								<g class="map-island map-island-book" data-island-shape="book-berk"><path d="M100 640q-19-20-4-39l22-24 37 2 24 18 26 6 10 27-18 21-35 2-24 17-27-13z"/><path class="island-shore" d="M100 640q-19-20-4-39l22-24 37 2 24 18 26 6 10 27-18 21-35 2-24 17-27-13z"/></g>
+								<path class="map-contour" d="M289 291q40-36 86-7m-74 25q32-26 67-4m277 22q41-35 85-4m-70 22q29-21 57-3m-215-230q36-24 69 4m-54 18q26-18 51 3m-350 15q34-24 70 3m-44 20q22-16 43 0m755 213q36-27 74 1m-58 20q24-18 48 0m-152 108q31-23 62 1m-44 18q21-15 42 1"/>
+								<g class="map-terrain" aria-hidden="true">
+									<use href="#mapMountain" x="331" y="240" width="52" height="44"/><use href="#mapMountain" x="368" y="259" width="44" height="38"/><use href="#mapMountain" x="578" y="260" width="48" height="42"/><use href="#mapMountain" x="625" y="273" width="42" height="37"/><use href="#mapMountain" x="504" y="91" width="50" height="43"/><use href="#mapMountain" x="973" y="408" width="50" height="43"/>
+									<use href="#mapTree" x="293" y="301" width="23" height="32"/><use href="#mapTree" x="315" y="314" width="23" height="32"/><use href="#mapTree" x="341" y="321" width="23" height="32"/><use href="#mapTree" x="364" y="306" width="23" height="32"/><use href="#mapTree" x="560" y="307" width="23" height="32"/><use href="#mapTree" x="583" y="317" width="23" height="32"/><use href="#mapTree" x="608" y="311" width="23" height="32"/><use href="#mapTree" x="951" y="451" width="23" height="32"/><use href="#mapTree" x="978" y="459" width="23" height="32"/>
+									<use href="#mapVolcano" x="1008" y="114" width="68" height="58"/><use href="#mapCave" x="391" y="326" width="39" height="26"/><use href="#mapCave" x="659" y="330" width="39" height="26"/><use href="#mapLake" x="298" y="328" width="46" height="29"/><use href="#mapLake" x="594" y="349" width="43" height="27"/>
+								</g>
+								<path class="map-river" d="M345 278q-22 30-2 55t-14 40m250-262q-21 25-1 47t-11 32m439 285q-24 29-7 48t-18 30"/>
+								<text class="map-region-label" x="249" y="399">BERK-ARCHIPEL · FILM / SERIE</text>
+								<text class="map-region-label" x="76" y="727">BUCHWELT · SEPARATE KONTINUITÄT</text>
+								<text class="map-sea-label" x="678" y="748">DAS OFFENE MEER</text>
+								<g class="map-compass" aria-hidden="true"><path d="m1112 71-15 42 15-8 15 8zM1112 71v63m-24-31h48"/><text x="1112" y="61">N</text></g>
+								<g class="map-fog-layer" id="mapFog" aria-label="Noch nicht entdeckte Regionen"></g>
+								<g class="map-place-layer" id="mapMarkers" aria-label="Anklickbare Orte und Inseln"></g>
+								<g class="map-dragon-layer" id="mapDragonMarkers" aria-label="Drachenarten und belegte Auftritte"></g>
+							</g>
+						</svg>
+						</div>
+						<div class="map-legend"><span><i class="legend-settlement"></i>Siedlung / Ort</span><span><i class="legend-nest"></i>Drachenort</span><span><i class="legend-mountain"></i>Gebirge</span><span><i class="legend-forest"></i>Wald</span><span><i class="legend-volcano"></i>Vulkan</span><span><i class="legend-fog"></i>Unerkundet</span></div>
+					</div>
+					<aside class="map-panel" aria-label="Ortsdetails und Drachen">
+						<div id="mapLocationDetails" class="map-location-details" aria-live="polite"><span class="map-eyebrow">ATLAS-EINTRAG</span><h2 id="mapSelectedTitle">Wähle einen Ort</h2><div id="mapSelectedInfo"><p>Ziehe die Karte, zoome hinein oder wähle einen Inselmarker. Nicht belegte Ortsdetails werden nicht angezeigt.</p></div></div>
+						<div class="map-list-heading"><h3>Orte und Inseln</h3><span id="mapDragonCount"></span></div>
+						<div class="map-region-list" id="mapRegions"></div>
+						<div class="map-list-heading"><h3 id="mapDragonHeading">Drachen-Auftritte</h3></div>
+						<div class="map-dragon-list" id="mapDragons" aria-live="polite"></div>
+					</aside>
+				</div>
+				<section class="location-panel">
+					<h2>Eigene reale Fundorte</h2>
+					<p>Dein Standort wird nur nach Zustimmung abgerufen und bleibt lokal auf diesem Gerät. Reale Koordinaten werden nicht auf die fiktive Weltkarte projiziert.</p>
+					<div class="location-controls"><button class="button secondary" id="requestLocation">Meine Position anfragen</button><select id="locationSpecies" aria-label="Entdeckte Drachenart für Fundort"><option value="">Ohne Artzuordnung</option></select><button class="button" id="saveLocation" disabled>Fundort speichern</button></div>
+					<p class="status" id="locationStatus" role="status" aria-live="polite"></p>
+					<ul class="saved-locations" id="savedLocations"></ul>
+				</section>
+				<p class="source-credit">Quellenzuordnung und Kontinuität stehen im Ortsfenster. Quellen aus Fan-Wikis sind als solche gekennzeichnet und gelten nicht als offizielle Bestätigung. Nicht belegte Koordinaten, Lebensräume und Ereignisse werden nicht ergänzt. Reale GPS-Fundorte bleiben ausschließlich im separaten Bereich oben.</p>
+			</section>
+			<section id="settingsMode" class="hidden">
+				<div class="heading"><h2>Einstellungen</h2></div>
+				<p>Entdeckungen, XP und eigene Fundorte werden lokal in diesem Browser gespeichert.</p>
+				<p class="notice">Der Scan kann Fotos aufnehmen, besitzt aber noch keine Bilderkennung. Fotos erzeugen keine automatischen Entdeckungen.</p>
+				<button class="button secondary" id="resetDiscoveries">Entdeckungen und XP zurücksetzen</button>
+				<p class="status" id="settingsStatus" role="status" aria-live="polite"></p>
+			</section>
+		</section>
+	</main>
+	<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Drachendetails"><article class="panel" id="panel"></article></div>
+	<div class="modal" id="scanner" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+		<section class="panel scan-panel">
+			<button class="close" id="closeScanner" aria-label="Scanner schließen">✕</button>
+			<h2 id="scanTitle">Drachen-Scan</h2>
+			<p id="scanDescription">Richte die Kamera auf einen Drachen oder wähle ein Foto aus.</p>
+			<div class="notice" id="scanNotice">Scan-Erkennung ist noch nicht implementiert. Das Foto wird nicht ausgewertet und schaltet keine Drachen frei.</div>
+			<video id="camera" class="camera hidden" autoplay playsinline aria-label="Kamerabild"></video>
+			<canvas id="capture" class="scan-preview hidden" aria-label="Aufgenommenes Bild"></canvas>
+			<div class="scan-controls"><button class="button" id="startCamera">Kamera starten</button><button class="button secondary hidden" id="takePhoto">Foto aufnehmen</button><label class="button secondary" for="scanFile">📁 Foto auswählen</label><input class="hidden" id="scanFile" type="file" accept="image/*" capture="environment"><button class="button secondary hidden" id="retakePhoto">Nochmal aufnehmen</button></div>
+			<button class="button secondary" id="goDiscoverFromScan">Drachenarten separat entdecken</button>
+			<p class="status" id="scanStatus" role="status" aria-live="polite"></p>
+		</section>
+	</div>
+	<div class="discovery-toast" id="discoveryToast" role="status" aria-live="assertive"></div>
+	<script>
+		const dragons=[
+			{name:'Ohnezahn',class:'Nachtschatten',icon:'🐈‍⬛',color:'#e8edf5',desc:'Der seltene Nachtschatten ist blitzschnell, treu und feuert präzise Plasma-Schüsse.',home:'Berk · Klippen',power:'Plasma-Schuss',source:'Filme · Serien',aliases:'Toothless'},
+			{name:'Lichtfurie',class:'Nachtschatten',icon:'🐉',color:'#f0f3f4',desc:'Eine elegante, helle Verwandte des Nachtschattens, die sich im Licht tarnen kann.',home:'Verborgene Welt',power:'Tarnflug',source:'Filme',aliases:'Light Fury'},
+			{name:'Tagschatten',class:'Nachtschatten',icon:'🐲',color:'#e5f3ef',desc:'Die Tagschatten werden als eigene Art geführt; benannte Individuen sind separat verknüpft.',home:'Verborgene Welt',source:'Filme',aliases:'Night Light'},
+			{name:'Sturmpfeil',class:'Stachel',icon:'🦎',color:'#e4f1fb',desc:'Astrids treue Nadder-Dame kombiniert Wendigkeit mit treffsicheren Schwanzstacheln.',home:'Berk',power:'Stachelwurf',source:'Filme · Serien',aliases:'Stormfly'},
+			{name:'Hakenzahn',class:'Feuer',icon:'🐲',color:'#fff0df',desc:'Ein eigenwilliger Schrecken mit kräftigem Feueratem und viel Persönlichkeit.',home:'Berk',power:'Feueratem',source:'Filme · Serien',aliases:'Hookfang'},
+			{name:'Gronckel',class:'Fels',icon:'🪨',color:'#f4eadb',desc:'Robust und gemütlich – seine glühenden Gesteinskugeln sind überraschend wirkungsvoll.',home:'Berk · Vulkanhänge',power:'Lava-Kugeln',source:'Filme · Serien',aliases:''},
+			{name:'Zipper',class:'Feuer',icon:'🐲',color:'#fff0df',desc:'Zwei Köpfe mit ganz eigenen Ideen; gemeinsam erzeugen sie eine explosive Mischung.',home:'Berk · Höhlen',power:'Gas und Funke',source:'Filme · Serien',aliases:'Barf and Belch'},
+			{name:'Donnerdrum',class:'Flut',icon:'🐳',color:'#e3f2fa',desc:'Sein tiefer Ruf lässt das Wasser erzittern und ist weithin zu hören.',home:'Fjorde',power:'Schallwelle',source:'Filme · Serien',aliases:'Thunderdrum'},
+			{name:'Schrecklicher Schrecken',class:'Feuer',icon:'🦖',color:'#f6e8e8',desc:'Klein, frech und flink: Dieser mutige Drache wird leicht unterschätzt.',home:'Berk',power:'Feueratem',source:'Filme · Serien',aliases:'Terrible Terror'},
+			{name:'Klingenpeitsche',class:'Stachel',icon:'🦂',color:'#f2eaf0',desc:'Ein schneller Drache mit scharfer Schwanzklinge und beeindruckender Wendigkeit.',home:'Felsklippen',power:'Klingenschwanz',source:'Filme · Serien',aliases:'Whip and Lash, Skrillknapper'},
+			{name:'Wolliger Schrecken',class:'Tracker',icon:'🐑',color:'#f4f1e8',desc:'Flauschig und friedlich – seine Tarnung macht ihn zum Meister des Versteckens.',home:'Wiesen',power:'Tarnung',source:'Serien',aliases:'Woolly Howl'},
+			{name:'Rumpelhorn',class:'Fels',icon:'🦏',color:'#eee9e1',desc:'Ein kräftiger Drache, der mit seinem gepanzerten Kopf schwieriges Gelände meistert.',home:'Bergpfade',power:'Sturmangriff',source:'Filme · Serien',aliases:''},
+			{name:'Wolkenjumper',class:'Stachel',icon:'🦉',color:'#e8edf5',desc:'Ein majestätischer Drache mit vier Flügeln und erstaunlicher Flugkontrolle.',home:'Berk · Berge',power:'Wendiger Flug',source:'Filme · Serien',aliases:'Cloudjumper'},
+			{name:'Skrill',class:'Stachel',icon:'⚡',color:'#e9e9f8',desc:'Ein seltener Blitzdrache, der elektrische Energie sammelt und im Sturm besonders stark ist.',home:'Berggipfel',power:'Blitzladung',source:'Serien',aliases:'Skrill'},
+			{name:'Flüsternder Tod',class:'Fels',icon:'🌀',color:'#eee9e1',desc:'Ein grabender Höhlendrache mit rotierenden Zähnen und großer Reichweite unter der Erde.',home:'Unterirdische Tunnel',power:'Tunnelbohrer',source:'Serien',aliases:'Whispering Death'},
+			{name:'Schreiender Tod',class:'Fels',icon:'🌀',color:'#f5e8e8',desc:'Ein besonders großer und gefährlicher Verwandter des Flüsternden Todes.',home:'Unterirdische Tunnel',power:'Schallstoß',source:'Serien',aliases:'Screaming Death'},
+			{name:'Todesgesang',class:'Stachel',icon:'🎶',color:'#f2eaf0',desc:'Sein betörender Ruf lockt Beute an; klebriger Bernstein macht sie bewegungsunfähig.',home:'Küstenhöhlen',power:'Bernsteinfalle',source:'Serien',aliases:'Death Song'},
+			{name:'Wandelklinge',class:'Stachel',icon:'🦎',color:'#e5f3ef',desc:'Dieser Chamäleon-Drache verschmilzt mit der Umgebung und verteidigt sich mit ätzendem Speichel.',home:'Wälder',power:'Tarnung',source:'Serien',aliases:'Changewing'},
+			{name:'Flutlicht',class:'Flut',icon:'🌫️',color:'#e3f2fa',desc:'Ein scheuer Drache, der Nebel und leuchtende Spuren nutzt, um seine Umgebung zu verwirren.',home:'Nebelinseln',power:'Leuchtender Nebel',source:'Serien',aliases:'Flightmare'},
+			{name:'Dreifachschlag',class:'Stachel',icon:'🦂',color:'#f2eaf0',desc:'Ein seltener, kräftiger Drache mit drei Schwänzen und vielseitigen Angriffen.',home:'Wälder',power:'Dreifachstachel',source:'Filme · Serien',aliases:'Triple Stryke'},
+			{name:'Typhoomerang',class:'Feuer',icon:'🌪️',color:'#fff0df',desc:'Ein schneller Feuerdrache, der sich wie ein Wirbelsturm durch die Luft bewegt.',home:'Waldinseln',power:'Feuerwirbel',source:'Serien',aliases:'Typhoomerang'},
+			{name:'Schnapptrapper',class:'Feuer',icon:'🐍',color:'#f6e8e8',desc:'Mit vier Köpfen und klebrigem Atem kann dieser Drache seine Beute festsetzen.',home:'Wälder',power:'Klebriger Atem',source:'Serien',aliases:'Snaptrapper'},
+			{name:'Tödlicher Nadder',class:'Stachel',icon:'🦕',color:'#f2edfa',desc:'Farbenprächtige Schuppen und ein Arsenal aus scharfen, giftigen Stacheln.',home:'Grasland',power:'Nadelstacheln',source:'Filme · Serien',aliases:'Deadly Nadder'},
+			{name:'Zippleback',class:'Feuer',icon:'🐲',color:'#faeee6',desc:'Der zweiköpfige Drache erzeugt Gas und entzündet es mit seinem zweiten Kopf.',home:'Wälder',power:'Gas und Funke',source:'Filme · Serien',aliases:'Zipper, Barf and Belch'},
+			{name:'Knochenknacker',class:'Fels',icon:'💀',color:'#eee9e1',desc:'Ein gepanzerter Drache, dessen knöcherne Platten ihn gut schützen.',home:'Bergregionen',power:'Panzerung',source:'Filme · Serien',aliases:'Boneknapper'},
+			{name:'Geschwindigkeitsstachel',class:'Stachel',icon:'💨',color:'#e4f1fb',desc:'Ein kleiner, im Rudel lebender Drache, der mit hoher Geschwindigkeit angreift.',home:'Inseln',power:'Schnelllauf',source:'Serien',aliases:'Speed Stinger'},
+			{name:'Windreiter',class:'Stachel',icon:'🌬️',color:'#e4f1fb',desc:'Ein kräftiger Flieger, der Luftströmungen geschickt für schnelle Richtungswechsel nutzt.',home:'Küsten',power:'Windstoß',source:'Serien',aliases:'Windgnasher'},
+			{name:'Baumhacker',class:'Stachel',icon:'🌲',color:'#e5f3ef',desc:'Ein großer Walddrache mit langen Flügeln und einem scharfen, sägeartigen Schwanz.',home:'Wälder',power:'Schwanzsäge',source:'Serien',aliases:'Timberjack'},
+			{name:'Riesiger Bewilderbeast',class:'Flut',icon:'🐋',color:'#e3f2fa',desc:'Ein gewaltiger Alpha-Drache, der andere Drachen mit seinem Ruf beeinflussen kann.',home:'Eisige Gewässer',power:'Alpha-Ruf',source:'Filme · Serien',aliases:'Bewilderbeast'},
+			{name:'Eruptodon',class:'Feuer',icon:'🔥',color:'#fff0df',desc:'Dieser Vulkandrache ernährt sich von Lava und kann gewaltige Mengen Hitze aushalten.',home:'Vulkaninseln',power:'Lava-Resistenz',source:'Serien',aliases:'Eruptodon'},
+			{name:'Todesgreifer',class:'Stachel',icon:'🦂',color:'#f2eaf0',desc:'Ein gefährlicher Jäger mit giftigen Klauen und kräftigem Feueratem.',home:'Verborgene Welt',power:'Giftklauen',source:'Filme',aliases:'Deathgripper'},
+			{name:'Roter Goregutter',class:'Fels',icon:'🦏',color:'#eee9e1',desc:'Ein riesiger, gehörnte Drache, der mit seiner Größe und seinem gepanzerten Kopf beeindruckt.',home:'Berk · Wälder',power:'Sturmangriff',source:'Filme',aliases:'Crimson Goregutter'},
+			{name:'Nachtschrecken',class:'Feuer',icon:'🦇',color:'#f6e8e8',desc:'Ein kleiner Drache, der in großen Schwärmen fliegt und gemeinsam angreift.',home:'Berk · Inseln',power:'Schwarmflug',source:'Serien',aliases:'Night Terror'},
+			{name:'Schneeschrecken',class:'Geheimnis',icon:'❄️',color:'#e3f2fa',desc:'Ein an die Kälte angepasster Drache, der sich in Schnee und Eis gut tarnen kann.',home:'Eisige Inseln',power:'Eistarnung',source:'Serien',aliases:'Snow Wraith'},
+			{name:'Monströser Alptraum',class:'Feuer',icon:'🔥',color:'#fff0df',desc:'Ein großer Feuerdrache, der sich mit brennenden Schuppen gegen Angreifer verteidigt.',home:'Berk',power:'Feuerpanzer',source:'Filme · Serien',aliases:'Monstrous Nightmare'}
+		];
+		const categoryDragonNames=`
+Abomiwurstler
+Alpha-Schatten
+Bienenschlunddrache
+Blitzschlitzer
+Blitzzahndrache
+Boneknapper (Realfilmuniversum)
+Brandzahn
+Brüllender Tod (Mutation)
+Brummpölser
+Brütender Donnerstampfer
+Büffelstachel
+Bullenwalzer
+Bullwächterdrache
+Catastrophic Quaken (Realfilmuniversum)
+Changewing (Realfilmuniversum)
+Chimeragon
+Crimson Howler
+Deadly Spinner
+Death Song (Realfilmuniversum)
+Donnerklaue
+Donnerpolter
+Donnersteven
+Donnertrommler
+Donnertrommler (Realfilmuniversum)
+Dorngrat
+Dreader
+Dreifachstachel (Spezies)
+Drillkillstacheldrache
+Echter Vampirdrache
+Edelsteinbrecher
+Eierbeißer
+Eruptodon
+Eruptodon (Realfilmuniversum)
+Espenlauber (Buchuniversum)
+Exterminator
+Fathomfin
+Federhaut
+Feuerdrache
+Feuerschrecken
+Feuerschweif (Filmuniversum)
+Feuerspeier
+Feuerwurm (Spezies)
+Fireworm (Realfilmuniversum)
+Flammenpeitscher
+Flammenrülpser
+Flammenwerfer
+Flügelschlange
+Flüsternder Tod
+Flüsternder Tod (Realfilmuniversum)
+Flutdrache
+Flutsegler
+Frostmare
+Funkelrüsche (Spezies)
+Gelfin
+Gewöhnlicher oder Felddrache und Einfacher Brauner
+Giftiger Nachtschatten
+Giftmorcheldrache
+Giftpfeilspucker
+Giftsandrochen
+Glattstreicher
+Gleitgesang
+Glimmstängler
+Glühwurm
+Glutkessel (Filmuniversum)
+Glutkessel (Realfilmuniversum)
+Goldener Drache
+Granatenfeuer
+Grausamer Gronckel
+Grausiger Zappelbocker
+Graveknapper
+Grimmlerdrache
+Gronckel (Buchuniversum)
+Gronckel (Filmuniversum)
+Großer Überwilder
+Gruesome Goregripper
+Hackadu
+Haiwurm
+Himmelsbrenner
+Hirnloser Wadenzwicker
+Höchst Giftiger Stacheldrache
+Höhlenbrecher
+Höhlenschlingschlung
+Holzklau
+Holzklau (Realfilmuniversum)
+Horror
+Humpelnder Grunzer
+Hybrid-Drachen
+Hypnohörnchen
+Im Rauch verschwindender Qualmdrache
+Immerflügler
+Kältegronckel
+Kammsäbler
+Kapriziösdrache
+Katastrophaler Kiesklops
+Kettenschwanz
+Kleiner Schatten
+Klingenpeitschling
+Knochendrache
+Knochenknacker
+Knochenputzerdrache
+Knochenstürmer
+Krallenkrabbler
+Kreischer
+Kuckucksdrache
+Langohriger Wach- und Ammendrache
+Leuchtender Fluch
+Leuchtender Krayfin
+Leviathorgan Rex
+Liedflügler
+Lila Tod (Filmuniversum)
+Magmaspucker
+Monströser Strangulator
+Mudraker (Realfilmuniversum)
+Nachtschatten
+Nachtschatten (Realfilmuniversum)
+Nachtschrecken
+Nachtschwarm
+Nacktgrottenolm
+Nanodrache
+Nebeldreher
+Nimmersatt
+Plattiraptor
+Polarschlange
+Pricklepine
+Puffnadder
+Rabenfang
+Raincutter (Realfilmuniversum)
+Raufender Greif
+Raugnatzer
+Razorwhip (Realfilmuniversum)
+Regenschneider
+Reißwolfdrache
+Reißzahn
+Riesenhafter Albtraum (Realfilmuniversum)
+Riesenhafter Alptraum (Buchuniversum)
+Riesenhafter Alptraum (Filmuniversum)
+Rippenquetscherdrache
+Roter Aufspießer
+Roter Tod (Spezies, Filmuniversum)
+Roter Tod (Spezies, Realfilmuniversum)
+Rottigerdrache
+Rumpelhorn
+Rumpelhorn (Realfilmuniversum)
+Rüstungsflügler
+Säbelzahnknirscher
+Säbelzahnzugdrache
+Sägezahn
+Sand Wraith (Realfilmuniversum)
+Sandgeist
+Sandspucker
+Schädelknackerdrache
+Schattendrache
+Schattenflügler
+Schaufelhelm
+Schiffbrecher
+Schlafbocker
+Schlammwühler
+Schleimspinndrache
+Schnappende Falle
+Schneegeist
+Schneeschweif
+Schneller Stachel
+Schnüffbuckler
+Schnüfflerdrache
+Schockrachen
+Schrecken der Meere
+Schreckensläufer
+Schrecklicher Schrecken
+Schrecklicher Schrecken (Realfilmuniversum)
+Schrecklicher Schwindler
+Schuldschlinger
+Schwarzschlingschlund
+Schweinshummel
+Schwertstehler
+Screaming Death (Realfilmuniversum)
+Scuttleclaw (Realfilmuniversum)
+Seastormer
+Seedragonus Giganticus Maximus (Buchuniversum)
+Seidenspanner
+Seifenblasenhorn
+Shovelhelm (Realfilmuniversum)
+Sichelflügler
+Silberphantom (Filmuniversum)
+Silberphantomdrache (Buchuniversum)
+Singetail (Realfilmuniversum)
+Skrill (Filmuniversum)
+Skrill (Realfilmuniversum)
+Smothering Smokebreath (Realfilmuniversum)
+Snaptrapper (Realfilmuniversum)
+Snifflehide
+Speed Stinger (Realfilmuniversum)
+Speischlonz
+Spinnenflügler
+Stachelschreck (Buchuniversum)
+Stachelschreck (Filmuniversum)
+Starkstromsticky
+Stinger
+Stinkdrache
+Stormcutter (Realfilmuniversum)
+Stummelflügelrotschwanzdrache
+Stummschreckgespenst
+Stumpfkrone-Stinker
+Sturmbrecher
+Sumpftiger
+Süßer Tod
+Tag-Nacht
+Tagschatten
+Taifumerang
+Tarnkappendrache
+Teufelsbraten (Buchuniversum)
+Teufelsbraten (Filmuniversum)
+Thors Donnervogel
+Thunderpede (Realfilmuniversum)
+Tide Glider (Realfilmuniversum)
+Tiefseespalter (Serie)
+Todbringer
+Todesängstiger
+Todeshüstle
+Todesschatten
+Todesschnaufer
+Tödlicher Nadder (Buchuniversum)
+Tödlicher Nadder (Filmuniversum)
+Tödlicher Nadder (Realfilmuniversum)
+Tödlicher Sturmpeitscher
+Todsinger (Spezies)
+Trampler
+Ungeheuer der Bernstein-Sklavenlande
+Vampir-Spiondrache
+Verbesserter Chimeragon
+Vine Tail
+Volträuber
+Wächter
+Wahnsinniger Zipper
+Wahnsinniger Zipper (Realfilmuniversum)
+Wasserdrache
+Wechselbalgdrache
+Wechselflügler
+Weißglutkitzelwurm
+Werwolf-Flügler
+Windknirscher
+Windläufer
+Windpockler
+Windstürmer
+Wollgeheul
+Wüstengeist
+Yetiwing
+Zahnloser Tagtraum
+Zippergeist
+Zungengrabscherdrache
+Zyklarion
+`.trim().split('\n');
+		const wikiArticleUrl=name=>`https://drachenzahmen-leicht-gemacht.fandom.com/de/wiki/${encodeURIComponent(name.replace(/ /g,'_'))}`;
+		function sourceUniverse(name){if(name.includes('(Buchuniversum)'))return'Buchuniversum';if(name.includes('(Realfilmuniversum)'))return'Realfilmuniversum';if(name.includes('(Filmuniversum)'))return'Filmuniversum';if(name.includes('(Serie)'))return'Serie';return'Drachenarten-Kategorie'}
+		categoryDragonNames.forEach(name=>{const existing=dragons.find(d=>d.name===name);if(existing){existing.wikiUrl=wikiArticleUrl(name);existing.recordType='species';existing.speciesId=`species-${stableSlug(name)}`;existing.sourceKind='fan-wiki';return}dragons.push({name,icon:'🐉',color:'#e8edf5',source:sourceUniverse(name),aliases:'',wikiUrl:wikiArticleUrl(name),recordType:'species',speciesId:`species-${stableSlug(name)}`,sourceKind:'fan-wiki'})});
+		const speciesDatabase={name:'Die große Drachen-Enzyklopädie',version:'1.1',language:'de',source:'Drachenwiki – Arbeitsgrundlage',listSource:'JetPunk-Artenliste'};
+		const initialSpecies=[
+			{id:'D001',name:'Nachtschatten',dragonClass:'Angriffsklasse'},
+			{id:'D002',name:'Dreifachstachel',dragonClass:'Angriffsklasse'},
+			{id:'D003',name:'Schneegeist',dragonClass:'Angriffsklasse'},
+			{id:'D004',name:'Skrill',dragonClass:'Angriffsklasse'},
+			{id:'D005',name:'Todbringer',dragonClass:'Angriffsklasse'},
+			{id:'D006',name:'Tagschatten',dragonClass:'Angriffsklasse'},
+			{id:'D007',name:'Nachtlichter',dragonClass:'Angriffsklasse'},
+			{id:'D008',name:'Tödlicher Nadder',dragonClass:'Aufspürerklasse'},
+			{id:'D009',name:'Rumpelhorn',dragonClass:'Aufspürerklasse'},
+			{id:'D010',name:'Riesenhafter Albtraum',dragonClass:'Chaosklasse'},
+			{id:'D011',name:'Roter Tod',dragonClass:'Chaosklasse'},
+			{id:'D012',name:'Schrecklicher Schrecken',dragonClass:'Chaosklasse'},
+			{id:'D013',name:'Feuerwurm',dragonClass:'Chaosklasse'},
+			{id:'D014',name:'Feuerwurm Königin',dragonClass:'Chaosklasse'},
+			{id:'D015',name:'Feuerschweif',dragonClass:'Chaosklasse'},
+			{id:'D016',name:'Nachtschrecken',dragonClass:'Chaosklasse'},
+			{id:'D017',name:'Taifumerang',dragonClass:'Chaosklasse'},
+			{id:'D018',name:'Humpelnder Grunzer',dragonClass:'Chaosklasse'},
+			{id:'D019',name:'Großer Überwilder',dragonClass:'Gezeitenklasse'},
+			{id:'D020',name:'Dommlertrommler',dragonClass:'Gezeitenklasse'},
+			{id:'D021',name:'Glutkessel',dragonClass:'Gezeitenklasse'},
+			{id:'D022',name:'Schrecken der Meere',dragonClass:'Gezeitenklasse'},
+			{id:'D023',name:'Tiefseespalter',dragonClass:'Gezeitenklasse'},
+			{id:'D024',name:'Granatenfeuer',dragonClass:'Gezeitenklasse'},
+			{id:'D025',name:'Schneller Stachel',dragonClass:'Pfeilklasse'},
+			{id:'D026',name:'Klingenpeitschling',dragonClass:'Pfeilklasse'},
+			{id:'D027',name:'Sturmbrecher',dragonClass:'Pfeilklasse'},
+			{id:'D028',name:'Holzklau',dragonClass:'Pfeilklasse'},
+			{id:'D029',name:'Regenschneider',dragonClass:'Pfeilklasse'},
+			{id:'D030',name:'Säbelzahnknirscher',dragonClass:'Pfeilklasse'},
+			{id:'D031',name:'Todsinger',dragonClass:'Phantomklasse'},
+			{id:'D032',name:'Trampler',dragonClass:'Phantomklasse'},
+			{id:'D033',name:'Wechselflügler',dragonClass:'Phantomklasse'},
+			{id:'D034',name:'Wahnsinniger Zipper',dragonClass:'Phantomklasse'},
+			{id:'D035',name:'Büffelstachel',dragonClass:'Phantomklasse'},
+			{id:'D036',name:'Leuchtender Fluch',dragonClass:'Phantomklasse'},
+			{id:'D037',name:'Sandspucker',dragonClass:'Phantomklasse'},
+			{id:'D038',name:'Flügelschlange',dragonClass:'Phantomklasse'},
+			{id:'D039',name:'Qualmdrache',dragonClass:'Phantomklasse'},
+			{id:'D040',name:'Knochenräuber',dragonClass:'Phantomklasse'},
+			{id:'D041',name:'Rüstungsflügler',dragonClass:'Phantomklasse'},
+			{id:'D042',name:'Schnappende Falle',dragonClass:'Phantomklasse'},
+			{id:'D043',name:'Höhlenbrecher',dragonClass:'Phantomklasse'},
+			{id:'D044',name:'Alpha Schattenflügler',dragonClass:'Phantomklasse'},
+			{id:'D045',name:'Kleiner Schattenflügler',dragonClass:'Phantomklasse'},
+			{id:'D046',name:'Gronckel',dragonClass:'Wackersteinklasse'},
+			{id:'D047',name:'Katastrophaler Kiesklops',dragonClass:'Wackersteinklasse'},
+			{id:'D048',name:'Flammenrülpser',dragonClass:'Wackersteinklasse'},
+			{id:'D049',name:'Flüsternder Tod',dragonClass:'Wackersteinklasse'},
+			{id:'D050',name:'Brüllender Tod',dragonClass:'Wackersteinklasse'},
+			{id:'D051',name:'Eruptodon',dragonClass:'Wackersteinklasse'},
+			{id:'D052',name:'Wächter',dragonClass:'Wackersteinklasse'},
+			{id:'D053',name:'Reißzahn',dragonClass:'Wackersteinklasse'}
+		];
+		function stableSlug(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('de').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+		dragons.forEach(d=>{if(!d.id)d.id=`legacy-${stableSlug(d.name)}`});
+		initialSpecies.forEach(entry=>{const existing=dragons.find(d=>d.name.toLocaleLowerCase('de')===entry.name.toLocaleLowerCase('de'));if(existing){existing.id=entry.id;existing.taxonomyClass=entry.dragonClass;existing.speciesListVersion=speciesDatabase.version;existing.recordType='species';existing.speciesId=`species-${stableSlug(entry.name)}`;existing.sourceKind='fan-wiki';return}dragons.push({id:entry.id,name:entry.name,class:entry.dragonClass,taxonomyClass:entry.dragonClass,icon:'🐉',color:'#f0eadc',source:'JetPunk-Artenliste',aliases:'',wikiUrl:wikiArticleUrl(entry.name),speciesListVersion:speciesDatabase.version,recordType:'species',speciesId:`species-${stableSlug(entry.name)}`,sourceKind:'fan-wiki'})});
+		const baseSpeciesNames=['Lichtfurie','Tagschatten','Donnerdrum','Schrecklicher Schrecken','Klingenpeitsche','Wolliger Schrecken','Tödlicher Nadder','Zippleback','Knochenknacker','Geschwindigkeitsstachel','Windreiter','Baumhacker','Riesiger Bewilderbeast','Eruptodon','Todesgreifer','Roter Goregutter','Nachtschrecken','Schneeschrecken','Monströser Alptraum','Flüsternder Tod','Schreiender Tod','Todesgesang','Wandelklinge','Flutlicht','Dreifachschlag','Typhoomerang','Schnapptrapper','Skrill'];
+		baseSpeciesNames.forEach(name=>{const entry=dragons.find(d=>d.name.toLocaleLowerCase('de')===name.toLocaleLowerCase('de'));if(entry){entry.recordType='species';entry.speciesId=`species-${stableSlug(entry.name)}`;entry.wikiUrl=entry.wikiUrl||wikiArticleUrl(entry.name);entry.sourceKind=entry.sourceKind||'unverified'}})
+		function ensureDragonSpecies(name,englishName=''){let entry=dragons.find(d=>d.name.toLocaleLowerCase('de')===name.toLocaleLowerCase('de')&&d.recordType==='species');if(!entry){entry={id:`legacy-${stableSlug(name)}`,name,icon:'🐉',color:'#e8edf5',source:'Fan-Wiki-Zuordnung',wikiUrl:wikiArticleUrl(name),recordType:'species',speciesId:`species-${stableSlug(name)}`,sourceKind:'unverified'};dragons.push(entry)}if(englishName)entry.englishName=englishName;return entry}
+		ensureDragonSpecies('Stormcutter');
+		const namedDragonLinks=[{name:'Ohnezahn',species:'Nachtschatten'},{name:'Sturmpfeil',species:'Tödlicher Nadder'},{name:'Hakenzahn',species:'Monströser Alptraum'},{name:'Zipper',species:'Zippleback'},{name:'Wolkenjumper',species:'Stormcutter'},{name:'Fleischklops',species:'Gronckel'},{name:'Skullcrusher',species:'Rumpelhorn'}];
+		const individualsToAdd=[{name:'Fleischklops',englishName:'Meatlug',aliases:'Meatlug',species:'Gronckel'},{name:'Skullcrusher',englishName:'Skullcrusher',aliases:'',species:'Rumpelhorn'},{name:'Dart',englishName:'Dart',aliases:'',species:'Tagschatten'},{name:'Pouncer',englishName:'Pouncer',aliases:'',species:'Tagschatten'},{name:'Ruffrunner',englishName:'Ruffrunner',aliases:'',species:'Tagschatten'}];
+		individualsToAdd.forEach(item=>{if(dragons.some(d=>d.name.toLocaleLowerCase('de')===item.name.toLocaleLowerCase('de')))return;const species=ensureDragonSpecies(item.species);dragons.push({id:`legacy-${stableSlug(item.name)}`,name:item.name,englishName:item.englishName,class:dragonClass(species),taxonomyClass:dragonClass(species),icon:'🐉',color:'#e8edf5',source:'Fan-Wiki-Zuordnung',aliases:item.aliases,wikiUrl:wikiArticleUrl(item.name),recordType:'individual',speciesId:species.speciesId,sourceKind:'fan-wiki'})});
+		namedDragonLinks.forEach(link=>{const individual=dragons.find(d=>d.name.toLocaleLowerCase('de')===link.name.toLocaleLowerCase('de'));if(!individual)return;const species=ensureDragonSpecies(link.species);individual.recordType='individual';individual.speciesId=species.speciesId;individual.speciesSourceKind='fan-wiki';individual.wikiUrl=individual.wikiUrl||wikiArticleUrl(individual.name)});
+		dragons.forEach(entry=>{if(!entry.recordType){entry.recordType='unverified';entry.speciesId=null;entry.sourceKind=entry.sourceKind||'unverified'}if(entry.recordType==='species'){entry.speciesId=entry.speciesId||`species-${stableSlug(entry.name)}`;entry.wikiUrl=entry.wikiUrl||wikiArticleUrl(entry.name)}});
+		const speciesCatalog=[...new Map(dragons.filter(entry=>entry.recordType==='species').map(entry=>[entry.speciesId,entry])).values()];
+		function hasDocumentedValue(value){return value!==null&&value!==undefined&&String(value).trim()!==''&&!/^(?:unbekannt|unknown|nicht angegeben|nicht bekannt|nicht dokumentiert|nicht belegt|noch nicht|im wiki-artikel)/i.test(String(value).trim())}
+		function removeUnansweredFacts(entries){
+			const identityFields=new Set(['id','name','speciesId','recordType','icon','color']);
+			entries.forEach(entry=>{
+				Object.entries(entry).forEach(([field,value])=>{if(!identityFields.has(field)&&typeof value==='string'&&!hasDocumentedValue(value))delete entry[field]});
+				if(entry.desc&&/^(?:diese drachenart steht in der verlinkten kategorie|dieser eintrag stammt aus der ersten artenliste|artprofil noch nicht recherchiert|benanntes drachen-individuum; weitere merkmale)/i.test(entry.desc.trim()))delete entry.desc
+			})
+		}
+		removeUnansweredFacts(dragons);
+		function dragonClass(d){return hasDocumentedValue(d.taxonomyClass)?d.taxonomyClass:hasDocumentedValue(d.class)?d.class:''}
+		const grid=document.querySelector('#grid'),search=document.querySelector('#search'),filter=document.querySelector('#filter'),recordTypeFilter=document.querySelector('#recordTypeFilter'),speciesFilter=document.querySelector('#speciesFilter'),mediumFilter=document.querySelector('#mediumFilter'),abilityFilter=document.querySelector('#abilityFilter'),colorFilter=document.querySelector('#colorFilter'),licenseFilter=document.querySelector('#licenseFilter'),modal=document.querySelector('#modal'),scanner=document.querySelector('#scanner');
+		const favoriteKey='dragodex-favorites-v1',unlockedKey='dragodex-unlocked-v1',discoveryKey='dragodex-discovered-species-v1',researchKey='dragodex-researched-species-v1',locationsKey='dragodex-real-locations-v1';let favorites=[],unlockedDragons=[],discoveredSpecies=[],researchedSpecies=[],realLocations=[],currentPosition=null,mode='home';
+		const imageSelectionKey='dragodex-image-selections-v1';let imageSelections={},imageSearches={};
+		try{const stored=JSON.parse(localStorage.getItem(favoriteKey)||'[]');if(Array.isArray(stored))favorites=stored.filter(name=>dragons.some(d=>d.name===name));const unlocked=JSON.parse(localStorage.getItem(unlockedKey)||'[]');if(Array.isArray(unlocked))unlockedDragons=unlocked.filter(name=>dragons.some(d=>d.name===name));const validIds=new Set(dragons.filter(d=>d.recordType==='species').map(d=>d.speciesId));const savedDiscoveries=JSON.parse(localStorage.getItem(discoveryKey)||'[]');if(Array.isArray(savedDiscoveries))discoveredSpecies=[...new Set(savedDiscoveries.filter(id=>validIds.has(id)))];unlockedDragons.forEach(name=>{const legacy=dragons.find(d=>d.name===name);if(legacy&&legacy.speciesId&&validIds.has(legacy.speciesId)&&!discoveredSpecies.includes(legacy.speciesId))discoveredSpecies.push(legacy.speciesId)});const savedResearch=JSON.parse(localStorage.getItem(researchKey)||'[]');if(Array.isArray(savedResearch))researchedSpecies=[...new Set(savedResearch.filter(id=>validIds.has(id)&&discoveredSpecies.includes(id)))];const savedLocations=JSON.parse(localStorage.getItem(locationsKey)||'[]');if(Array.isArray(savedLocations))realLocations=savedLocations.filter(item=>item&&Number.isFinite(item.latitude)&&Number.isFinite(item.longitude)).slice(0,100);imageSelections=JSON.parse(localStorage.getItem(imageSelectionKey)||'{}');if(!imageSelections||Array.isArray(imageSelections)||typeof imageSelections!=='object')imageSelections={}}catch(error){document.querySelector('#count').textContent='Gespeicherte Einträge konnten nicht geladen werden.';imageSelections={}}imageSearches={};
+		const classes=[...new Set(dragons.map(dragonClass).filter(hasDocumentedValue))].sort((a,b)=>a.localeCompare(b,'de'));classes.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;filter.append(option)});
+		const speciesById=new Map(speciesCatalog.map(entry=>[entry.speciesId,entry]));
+		speciesCatalog.slice().sort((a,b)=>a.name.localeCompare(b.name,'de')).forEach(entry=>{const option=document.createElement('option');option.value=entry.speciesId;option.textContent=entry.name;speciesFilter.append(option)});
+		function discoveryXp(){return discoveredSpecies.length*100+researchedSpecies.length*50}
+		function updateDrawerProgress(){const xp=discoveryXp(),level=Math.floor(xp/500)+1,withinLevel=xp%500;document.querySelector('#drawerLevel').textContent=`Level ${level}`;document.querySelector('#drawerXp').textContent=`${xp} XP`;document.querySelector('#drawerProgress').style.width=`${withinLevel/5}%`;document.querySelector('#drawerDiscoveries').textContent=`${discoveredSpecies.length} von ${speciesCatalog.length} Arten entdeckt`;document.querySelectorAll('.drawer-nav [data-mode]').forEach(button=>{const active=button.dataset.mode===mode||(mode==='dex'&&button.dataset.mode==='dex');if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')})}
+		function persistDiscoveries(){try{localStorage.setItem(discoveryKey,JSON.stringify(discoveredSpecies));localStorage.setItem(researchKey,JSON.stringify(researchedSpecies));localStorage.removeItem(unlockedKey);document.querySelector('#discoveryStatus').textContent='';return true}catch(error){document.querySelector('#settingsStatus').textContent=`Entdeckungen konnten nicht gespeichert werden: ${error.message}`;document.querySelector('#discoveryStatus').textContent='Speichern fehlgeschlagen. Prüfe den lokalen Speicher deines Browsers.';return false}}
+		let discoveryToastTimer=null;
+		function announceDiscovery(species){const toast=document.querySelector('#discoveryToast'),rank=discoveredSpecies.indexOf(species.speciesId)+1,classLabel=hasDocumentedValue(dragonClass(species))?`<span>${escapeHtml(dragonClass(species))}</span>`:'',description=hasDocumentedValue(species.desc)?`<p>${escapeHtml(species.desc)}</p>`:'';toast.innerHTML=`<strong>NEUE DRACHENART ENTDECKT!</strong><div class="discovery-toast-profile">${dragonArt(species)}<div><h3>${escapeHtml(species.name)}</h3>${classLabel}${description}<small>Entdeckungsrang #${rank}</small></div></div><small>Manuell bestätigt · nicht durch Scan erkannt</small>`;toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');clearTimeout(discoveryToastTimer);discoveryToastTimer=setTimeout(()=>toast.classList.remove('show'),6500)}
+		function recordDiscovery(speciesId){const species=speciesById.get(speciesId);if(!species||discoveredSpecies.includes(speciesId))return;discoveredSpecies.push(speciesId);if(!persistDiscoveries()){discoveredSpecies.pop();return}revealMapLocationsForSpecies(speciesId);updateDrawerProgress();render();renderDiscoveryDashboard();updateLocationSpeciesOptions();announceDiscovery(species)}
+		function markSpeciesResearched(speciesId){if(!discoveredSpecies.includes(speciesId)||researchedSpecies.includes(speciesId))return;researchedSpecies.push(speciesId);if(!persistDiscoveries()){researchedSpecies.pop();return}updateDrawerProgress();render();renderDiscoveryDashboard()}
+		function renderDiscoveryDashboard(){const xp=discoveryXp(),level=Math.floor(xp/500)+1,progress=xp%500,discoveryCount=document.querySelector('#discoveryCount');discoveryCount.textContent=`${discoveredSpecies.length} / ${speciesCatalog.length} Arten`;document.querySelector('#discoverySummary').innerHTML=`<div class="discovery-stat"><strong>${discoveredSpecies.length} / ${speciesCatalog.length}</strong><span>Entdeckte Drachenarten</span></div><div class="discovery-stat"><strong>Level ${level}</strong><span>${progress} / 500 XP bis zum nächsten Level</span></div><div class="discovery-stat"><strong>${xp} XP</strong><span>Spielpunkte · keine offiziellen Franchise-Werte</span></div><div class="discovery-stat"><strong>${researchedSpecies.length}</strong><span>Vollständig erforscht</span></div>`;const entries=discoveredSpecies.slice().reverse().map(id=>speciesById.get(id)).filter(Boolean);document.querySelector('#discoveryGrid').innerHTML=entries.length?entries.map(entry=>{const rank=discoveredSpecies.indexOf(entry.speciesId)+1,researched=researchedSpecies.includes(entry.speciesId),classBadge=hasDocumentedValue(dragonClass(entry))?`<span class="badge">${escapeHtml(dragonClass(entry))}</span>`:'',description=hasDocumentedValue(entry.desc)?`<p class="desc">${escapeHtml(entry.desc)}</p>`:'',rarity=hasDocumentedValue(entry.rarity)?`<p class="desc">Seltenheit: ${escapeHtml(entry.rarity)}</p>`:'';return `<article class="card"><button class="card-open" data-open="${escapeHtml(entry.name)}" aria-label="Steckbrief öffnen: ${escapeHtml(entry.name)}">${dragonArt(entry)}<div class="body"><h3 class="name">${escapeHtml(entry.name)}</h3>${classBadge}<span class="record-badge">Entdeckungsrang #${rank}</span>${description}${rarity}</div></button>${researched?'<span class="record-badge">Vollständig erforscht</span>':`<button class="button secondary" data-research="${escapeHtml(entry.speciesId)}">Als vollständig erforscht markieren · +50 XP</button>`}</article>`}).join(''):'<div class="empty">Noch keine Drachenart entdeckt. Öffne „Drachenarten entdecken“, um Funde manuell zu bestätigen.</div>'}
+		function updateLocationSpeciesOptions(){const select=document.querySelector('#locationSpecies'),selected=select.value;select.innerHTML='<option value="">Ohne Artzuordnung</option>'+discoveredSpecies.map(id=>speciesById.get(id)).filter(Boolean).map(entry=>`<option value="${escapeHtml(entry.speciesId)}">${escapeHtml(entry.name)}</option>`).join('');if(discoveredSpecies.includes(selected))select.value=selected}
+		function renderSavedLocations(){const list=document.querySelector('#savedLocations');list.innerHTML=realLocations.length?realLocations.map((item,index)=>{const species=speciesById.get(item.speciesId),date=item.savedAt?new Date(item.savedAt).toLocaleDateString('de-DE'):'Datum unbekannt';return `<li><strong>${species?escapeHtml(species.name):'Ohne Artzuordnung'}</strong> · ${Number(item.latitude).toFixed(5)}, ${Number(item.longitude).toFixed(5)} · ${date} <button class="button secondary" data-remove-location="${index}" aria-label="Fundort löschen">Löschen</button></li>`}).join(''):'<li class="muted">Noch keine realen Fundorte gespeichert.</li>'}
+		function saveRealLocations(){try{localStorage.setItem(locationsKey,JSON.stringify(realLocations));return true}catch(error){document.querySelector('#locationStatus').textContent=`Fundort konnte nicht gespeichert werden: ${error.message}`;return false}}
+		updateLocationSpeciesOptions();renderSavedLocations();
+		const abilities=[...new Set(dragons.map(d=>d.power).filter(hasDocumentedValue))].sort((a,b)=>a.localeCompare(b,'de'));abilities.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;abilityFilter.append(option)});const appearanceColors=[...new Set(dragons.map(d=>d.appearanceColor).filter(hasDocumentedValue))].sort((a,b)=>a.localeCompare(b,'de'));appearanceColors.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;colorFilter.append(option)});
+		document.querySelector('#databaseTitle').textContent=speciesDatabase.name;document.querySelector('#databaseVersion').textContent=`Version ${speciesDatabase.version}`;document.querySelector('#databaseSource').textContent=`${speciesDatabase.source} · ${speciesDatabase.listSource}`;
+		function saveImageData(){try{localStorage.setItem(imageSelectionKey,JSON.stringify(imageSelections))}catch(error){document.querySelector('#count').textContent='Bestätigte Bildauswahl konnte nicht gespeichert werden.'}}
+		function mediaTypes(d){if(Array.isArray(d.mediaTypes))return d.mediaTypes;const value=`${d.source||''} ${d.name||''}`.toLocaleLowerCase('de');const types=[];if(/buchuniversum|\bbuch\b|books?/.test(value))types.push('book');if(/filmuniversum|realfilmuniversum|kinofilm|filme?/.test(value))types.push('film');if(/serie|serien|tv/.test(value))types.push('series');if(/kurzfilm|special/.test(value))types.push('special');return types.length?types:['unknown']}
+		function licenseCategory(image){const name=(image.license||'').toLocaleLowerCase('en'),url=(image.licenseUrl||'').toLocaleLowerCase('en');if(/^cc by-sa(?:\s|$)/.test(name)||/creativecommons\.org\/licenses\/by-sa\//.test(url))return'cc-by-sa';if(/^cc by(?:\s|$)/.test(name)||/creativecommons\.org\/licenses\/by\//.test(url))return'cc-by';if(/^cc0(?:\s|$)/.test(name)||/creativecommons\.org\/publicdomain\/zero\//.test(url))return'cc0';if(/public domain|^pd[-\s]/.test(name)||/creativecommons\.org\/publicdomain\/mark\//.test(url))return'public-domain';return name==='lizenz nicht ausgewiesen'?'unknown':'restricted'}
+		function licenseCategories(d){const selected=imageSelections[d.id];if(imageIsUsable(selected,d))return[selected.licenseType||licenseCategory(selected)];const state=imageSearches[d.id];return state&&state.status==='done'?state.licenseTypes||[]:[]}
+		function saveFavorites(){try{localStorage.setItem(favoriteKey,JSON.stringify(favorites))}catch(error){document.querySelector('#count').textContent='Favoriten konnten nicht gespeichert werden.'}}
+		function escapeHtml(value){return String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+		function safeHttps(value){try{const url=new URL(value);return url.protocol==='https:'?url.href:''}catch(error){return''}}
+		function imageAttribution(image){const artist=hasDocumentedValue(image.artist)?`<span>${escapeHtml(image.artist)}</span>`:'',license=hasDocumentedValue(image.license)?`<span>${escapeHtml(image.license)}</span>`:'';return `<span>${escapeHtml(image.title)}</span>${artist||license?`<br>${artist}${artist&&license?' · ':''}${license}`:''}${image.rightsSource?`<br><a href="${escapeHtml(safeHttps(image.rightsSource))}" target="_blank" rel="noopener noreferrer">Rechtebeleg ↗</a>`:''}`}
+		function imageIsUsable(image,dragon){return Boolean(image&&image.free&&image.dragonOnlyConfirmed&&image.franchiseRightsConfirmed&&safeHttps(image.rightsSource)&&dragon&&commonsImageMatchesDragon(image,dragon)&&!disallowedDragonImageMetadata(image))}
+		function dragonPlaceholder(d,showCaption=true){return `<span class="image-unavailable" role="img" aria-label="${escapeHtml(d.name)} – kein freigegebenes Bild verfügbar"><span class="image-unavailable-icon" aria-hidden="true">◇</span>${showCaption?'<span>Kein freigegebenes Drachenbild</span>':''}</span>`}
+		function dragonThumbnail(d){const image=imageSelections[d.id],imageUrl=imageIsUsable(image,d)?safeHttps(image.thumbnail):'';return `<span class="dragon-thumb" style="--wash:${d.color}">${imageUrl?`<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(d.name)} – Wikimedia Commons, ${escapeHtml(image.license)}" loading="lazy">`:dragonPlaceholder(d,false)}</span>`}
+		function dragonArt(d){const image=imageSelections[d.id];const imageUrl=imageIsUsable(image,d)?safeHttps(image.thumbnail):'';return `<div class="art" style="--wash:${d.color}"><span class="num">#${String(dragons.indexOf(d)+1).padStart(3,'0')}</span>${imageUrl?`<img class="dragon-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(d.name)} – Wikimedia Commons, ${escapeHtml(image.license)}" loading="lazy"><span class="image-credit">${imageAttribution(image)}${image.licenseAutoSelected?'<br><span>Motiv nicht visuell geprüft</span>':''}</span>`:dragonPlaceholder(d)}</div>`}
+		const commonsResultsById={};
+		let commonsRequestQueue=Promise.resolve(),lastCommonsRequestAt=0;
+		function commonsFetch(url){
+			const run=async()=>{
+				const pause=1000-(Date.now()-lastCommonsRequestAt);if(pause>0)await new Promise(resolve=>setTimeout(resolve,pause));
+				for(let attempt=0;attempt<3;attempt++){
+					const response=await fetch(url);lastCommonsRequestAt=Date.now();
+					if(response.status!==429||attempt===2)return response;
+					const retryAfter=Number(response.headers.get('Retry-After'));await new Promise(resolve=>setTimeout(resolve,Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:1500*(attempt+1)))
+				}
+				throw new Error('Wikimedia Commons blieb nach mehreren Versuchen nicht erreichbar.')
+			};
+			const request=commonsRequestQueue.then(run,run);commonsRequestQueue=request.then(()=>undefined,()=>undefined);return request
+		}
+		function metadataText(metadata,key){const value=metadata&&metadata[key]&&metadata[key].value;if(!value)return'';const parsed=new DOMParser().parseFromString(String(value),'text/html');return(parsed.body.textContent||'').trim().replace(/\s+/g,' ')}
+		function normalizedCommonsText(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('en').replace(/[^a-z0-9]+/g,' ').trim()}
+		function commonsImageMatchesDragon(image,dragon){const metadata=normalizedCommonsText([image.title,image.description,image.categories].join(' '));const names=[dragon.name,...(dragon.aliases||'').split(',')].map(normalizedCommonsText).filter(name=>name.length>=4);return names.some(name=>(` ${metadata} `).includes(` ${name} `))}
+		function commonsLicense(metadata){const shortName=metadataText(metadata,'LicenseShortName'),url=metadataText(metadata,'LicenseUrl'),normalized=shortName.toLocaleLowerCase('en'),licenseUrl=url.toLocaleLowerCase('en');const isFree=(/^(cc0|public domain|pd[-\s])/.test(normalized)||/^cc by(?:-sa)?(?:\s|$)/.test(normalized)||/creativecommons\.org\/licenses\/by(?:-sa)?\/|creativecommons\.org\/publicdomain\/(?:zero|mark)\//.test(licenseUrl))&&!/nc|non.?commercial|nd|no.?derivatives/.test(`${normalized} ${licenseUrl}`);return{shortName:shortName||'Lizenz nicht ausgewiesen',url:safeHttps(url),free:isFree}}
+		function renderCommonsGallery(dragon){
+			const gallery=document.querySelector('#commonsGallery'),results=commonsResultsById[dragon.id]||[],searchState=imageSearches[dragon.id],selectedImage=imageIsUsable(imageSelections[dragon.id],dragon)?imageSelections[dragon.id]:null;
+			if(!gallery)return;
+			const statusText=searchState&&searchState.status==='loading'?'Suche und Lizenzprüfung laufen …':searchState&&searchState.status==='error'?`Commons-Bildersuche fehlgeschlagen: ${searchState.message}`:searchState&&searchState.status==='done'?(searchState.freeCount?`${searchState.freeCount} lizenzierte Kandidat(en) gefunden; vor der Dex-Übernahme ist eine Sichtprüfung nötig.`:'Suche abgeschlossen; kein namenspassendes Bild mit erlaubter Lizenz gefunden.'):selectedImage?`Bestätigtes Commons-Bild wird verwendet (${selectedImage.license}).`:'Noch keine Commons-Suche ausgeführt.';
+			gallery.innerHTML=`<div class="image-gallery-heading"><div><h3>Bildersuche · Wikimedia Commons</h3><p>Die Dateilizenz wird geprüft, sie belegt aber nicht automatisch Rechte am geschützten Drachen-Design. Kandidaten werden hier nicht eingebettet. Nur nach externer Sichtprüfung und mit einem separaten, verlinkten Rechtebeleg kann ein Bild in der App erscheinen.</p></div><button class="button secondary" data-search-commons="${escapeHtml(dragon.id)}">Bilder suchen</button></div><p class="commons-status" id="commonsStatus" role="status">${escapeHtml(statusText)}${searchState&&searchState.blockedCount?` ${searchState.blockedCount} Treffer ohne eindeutigen Drachen-Namensbezug oder mit problematischen Dateiangaben wurden ausgeblendet.`:''}</p><div class="commons-results">${results.map((image,index)=>image.free?`<article class="commons-result"><a class="commons-preview-link" href="${escapeHtml(image.source)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>Vorschau bei Commons öffnen</span></a><div class="commons-result-info"><strong>${escapeHtml(image.title)}</strong><span>${escapeHtml(image.artist||'Urheber nicht ausgewiesen')}</span><span>Lizenz: <a href="${escapeHtml(image.licenseUrl||image.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(image.license)}</a></span><a href="${escapeHtml(image.source)}" target="_blank" rel="noopener noreferrer">Originaldatei und Commons-Quelle ↗</a><label class="image-review-check"><input type="checkbox" data-review-image="${index}">Sichtprüfung: genau dieser Drache, allein und deutlich sichtbar – keine Personen, Reiter, Logos oder Merchandise.</label><label class="image-review-check"><input type="checkbox" data-review-rights="${index}">Separate Erlaubnis zur Veröffentlichung dieses Franchise-Designs liegt vor.</label><label>Link zum Rechtebeleg<input class="rights-evidence" type="url" data-rights-source="${index}" placeholder="https://…" autocomplete="url"></label><button class="button secondary" data-use-image="${index}" data-image-dragon="${escapeHtml(dragon.id)}" disabled>Dieses Bild verwenden</button></div></article>`:`<article class="commons-result restricted-result"><div class="rights-mark">↗</div><div class="commons-result-info"><strong>${escapeHtml(image.title)}</strong><span>${escapeHtml(image.artist||'Urheber nicht ausgewiesen')}</span><span>Lizenzstatus: ${escapeHtml(image.license)}</span><a href="${escapeHtml(image.source)}" target="_blank" rel="noopener noreferrer">Nur zur Originalquelle – Bild hier nicht eingebettet ↗</a></div></article>`).join('')}</div>`
+		}
+		function disallowedDragonImageMetadata(image){const metadata=[image.title,image.description,image.categories].join(' ');return /\b(?:person|people|persons|human|man|men|woman|women|child|children|boy|girl|male|female|rider|viking|actor|actress|cosplay\w*|costume|convention|comic.?con|expo|figure|figura|toy|toys|plush|stuffed animal|doll|statue|sculpture|merchandise|collectible|souvenir|replica|3d print(?:ed|ing)?|3d-print(?:ed|ing)?|poster|logo|watermark|watermarked|lettering|signage|inscription|moneybookers|fintech|payment service|digital wallet|online payment|payment provider|hombre|mujer|niño|niña|persona|personas|jinete|vikingo|disfraz|juguete|muñeco|spielzeug|puppe|plüschtier|mensch|menschen|reiter|wikinger|lucca|hiccup|astrid|stoick|gobber|valka|fishlegs|snotlout|ruffnut|tuffnut|drago|grimmel)\b/i.test(metadata)}
+		let removedUnmatchedImages=false;Object.keys(imageSelections).forEach(id=>{const dragon=dragons.find(item=>item.id===id),image=imageSelections[id];if(!dragon||!imageIsUsable(image,dragon)){delete imageSelections[id];removedUnmatchedImages=true}});if(removedUnmatchedImages)saveImageData();
+		async function searchCommonsImages(dragon){
+			const gallery=document.querySelector('#commonsGallery'),status=gallery&&gallery.querySelector('#commonsStatus'),button=gallery&&gallery.querySelector('[data-search-commons]');if(button){button.disabled=true;button.textContent='Suche läuft …'}if(status)status.textContent='Suche und Lizenzprüfung laufen …';imageSearches[dragon.id]={status:'loading',restrictedCount:0,freeCount:0,blockedCount:0};if(gallery)render();
+			try{
+				const searchTerm=(dragon.aliases||dragon.name).split(',')[0].trim(),query=`${searchTerm} dragon`,searchResponse=await commonsFetch(`https://commons.wikimedia.org/w/rest.php/v1/search/page?q=${encodeURIComponent(query)}&limit=20`);if(!searchResponse.ok)throw new Error(`Wikimedia Commons antwortete mit HTTP ${searchResponse.status}.`);const searchPayload=await searchResponse.json(),files=(searchPayload.pages||[]).filter(page=>page.key&&page.key.startsWith('File:')).slice(0,20);
+				let records=[];
+				if(files.length){
+					const params=new URLSearchParams({action:'query',pageids:files.map(page=>page.id).join('|'),prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'640',format:'json',origin:'*'}),response=await commonsFetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
+					if(!response.ok)throw new Error(`Lizenzdaten konnten nicht geladen werden (HTTP ${response.status}).`);
+					const payload=await response.json();if(payload.error)throw new Error(payload.error.info||'Lizenzdaten konnten nicht geladen werden.');
+					records=Object.values(payload.query&&payload.query.pages||{}).map(page=>{const info=page.imageinfo&&page.imageinfo[0];if(!info)return null;const metadata=info.extmetadata||{},license=commonsLicense(metadata),source=safeHttps(info.descriptionurl)||`https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g,'_'))}`;return{title:page.title.replace(/^File:/,''),description:metadataText(metadata,'ImageDescription'),categories:metadataText(metadata,'Categories'),thumbnail:safeHttps(info.thumburl),original:safeHttps(info.url),source,license:license.shortName,licenseUrl:license.url,artist:metadataText(metadata,'Artist')||metadataText(metadata,'Credit'),free:license.free&&Boolean(safeHttps(info.thumburl))}}).filter(Boolean)
+				}
+				records.forEach(image=>{image.licenseType=licenseCategory(image)});const blockedCount=records.filter(image=>disallowedDragonImageMetadata(image)||!commonsImageMatchesDragon(image,dragon)).length;records=records.filter(image=>!disallowedDragonImageMetadata(image)&&commonsImageMatchesDragon(image,dragon));commonsResultsById[dragon.id]=records;imageSearches[dragon.id]={status:'done',blockedCount,restrictedCount:records.filter(image=>!image.free).length,freeCount:records.filter(image=>image.free).length,licenseTypes:[...new Set(records.map(image=>image.licenseType))],checkedAt:new Date().toISOString()};saveImageData();const currentGallery=document.querySelector('#commonsGallery');if(currentGallery){const activeName=document.querySelector('#panel #dragonName');if(modal.classList.contains('open')&&activeName&&activeName.textContent===dragon.name){renderCommonsGallery(dragon);open(dragon.name)}}render()
+			}catch(error){
+				imageSearches[dragon.id]={status:'error',message:error.message};const currentStatus=document.querySelector('#commonsStatus'),currentButton=document.querySelector('[data-search-commons]');if(currentStatus)currentStatus.textContent=`Commons-Bildersuche fehlgeschlagen: ${error.message}`;if(currentButton){currentButton.disabled=false;currentButton.textContent='Erneut versuchen'}
+			}
+		}
+		function selectCommonsImage(dragonId,index,visualConfirmed,rightsConfirmed,rightsSource){const image=(commonsResultsById[dragonId]||[])[index],dragon=dragons.find(item=>item.id===dragonId),evidence=safeHttps(rightsSource);if(!image||!image.free||!visualConfirmed||!rightsConfirmed||!evidence||!dragon||disallowedDragonImageMetadata(image)||!commonsImageMatchesDragon(image,dragon))return;imageSelections[dragonId]={...image,dragonOnlyConfirmed:true,dragonOnlyConfirmedAt:new Date().toISOString(),franchiseRightsConfirmed:true,franchiseRightsConfirmedAt:new Date().toISOString(),rightsSource:evidence};saveImageData();render();open(dragon.name)}
+		function renderRanking(){const ranking=document.querySelector('#ranking');ranking.innerHTML=favorites.length?favorites.map((name,index)=>{const dragon=dragons.find(d=>d.name===name);return `<li>${dragon?dragonThumbnail(dragon):''}<span class="rank-position">#${index+1}</span><span class="rank-name">${name}</span><button data-move="up" data-name="${name}" aria-label="${name} nach oben">↑</button><button data-move="down" data-name="${name}" aria-label="${name} nach unten">↓</button><button data-remove="${name}" aria-label="${name} aus Favoriten entfernen">★</button></li>`}).join(''):'<li class="rank-empty">Noch keine Favoriten. Tippe bei einem Drachen auf ☆, um dein Ranking zu starten.</li>'}
+		const mapLocations=[
+			{id:'berk-film',name:'Berk',x:355,y:297,kind:'Insel und Siedlung',continuity:['film','series'],media:'Drachenzähmen leicht gemacht (2010) · Dragons-Serien',description:'Die Insel und Siedlung Berk ist ein zentraler Schauplatz der Film- und Serienkontinuität.',regionLabel:'Barbarische Inseln',sourceLabel:'Fan-Wiki-Rechercheverweis · Medienauftritt',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Berk',secret:false,dragonNames:['Ohnezahn','Sturmpfeil','Hakenzahn','Zipper','Fleischklops','Schrecklicher Schrecken'],fogPath:'M245 349q-42-34-20-79l43-50q38-27 79-19l47-22 55 31 16 48-25 45-43 13-27 39-50 23-49-9z'},
+			{id:'dragons-edge',name:'Drachenklippe',x:620,y:302,kind:'Außenposten-Insel',continuity:['series'],media:'Dragons: Auf zu neuen Ufern',description:'Der Außenposten der Drachenreiter ist ein wiederkehrender Schauplatz der Serie „Auf zu neuen Ufern“.',regionLabel:'Serienkontinuität',sourceLabel:'Fan-Wiki-Rechercheverweis · Serienauftritt',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Dragon%27s_Edge',secret:false,dragonNames:['Ohnezahn','Sturmpfeil','Hakenzahn','Zipper','Fleischklops'],fogPath:'M523 348q-31-36-5-72l39-44 51-12 34 28 44 2 25 40-22 47-42 17-28 37-52 7-30-21z'},
+			{id:'outcast-island',name:'Ausgestoßeneninsel',x:226,y:200,kind:'Insel',continuity:['series'],media:'Dragons-Serien',description:'Die Ausgestoßeneninsel gehört zu den in der Serienkontinuität benannten Insel-Schauplätzen.',regionLabel:'Serienkontinuität',sourceLabel:'Fan-Wiki-Rechercheverweis · Serienauftritt',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Outcast_Island',secret:false,dragonNames:[],fogPath:'M139 249q-24-31 6-65l32-34 51-10 43 20 13 36-22 37-43 15-32 31-37-7z'},
+			{id:'berserker-island',name:'Berserkerinsel',x:871,y:199,kind:'Insel und Siedlung',continuity:['series'],media:'Dragons-Serien',description:'Die Berserkerinsel ist ein benannter Schauplatz der Serienkontinuität.',regionLabel:'Serienkontinuität',sourceLabel:'Fan-Wiki-Rechercheverweis · Serienauftritt',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Berserker_Island',secret:false,dragonNames:[],fogPath:'M793 245q-24-34 9-67l34-29 44 10 46 1 27 38-15 40-37 20-17 39-51 9-36-28z'},
+			{id:'valkas-sanctuary',name:'Valkas Bergversteck',x:536,y:105,kind:'Bergversteck',continuity:['film'],media:'Drachenzähmen leicht gemacht 2',description:'Valka lebt in einem Bergversteck, in dem der Riesige Bewilderbeast und weitere gerettete Drachen gezeigt werden.',regionLabel:'Filmkontinuität',sourceLabel:'Fan-Wiki-Rechercheverweis · Filmauftritt',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Valka%27s_Mountain',secret:true,dragonNames:['Wolkenjumper','Riesiger Bewilderbeast'],fogPath:'M457 164q-35-27-15-66l31-42 51-14 43 20 17 42-23 39-40 12-23 33-34-13z'},
+			{id:'vanaheim',name:'Vanaheim',x:1000,y:435,kind:'Drachenfriedhof-Insel',continuity:['series'],media:'Dragons-Serien',description:'Vanaheim ist ein in der Serienkontinuität gezeigter Ort, der mit einem Drachenfriedhof verbunden ist.',regionLabel:'Serienkontinuität',sourceLabel:'Fan-Wiki-Rechercheverweis · Serienauftritt',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Vanaheim',secret:true,dragonNames:[],fogPath:'M900 481q-36-31-13-68l35-43 57 2 39 22 38-6 34 31-15 49-41 27-48 3-34 29-43-16z'},
+			{id:'hidden-world',name:'Das Verborgene Reich',x:775,y:561,kind:'Unterirdisches Reich',continuity:['film'],media:'Drachenzähmen leicht gemacht 3: Die geheime Welt',description:'Das Verborgene Reich ist der unterirdische Lebensraum, der im dritten Kinofilm gezeigt wird.',regionLabel:'Filmkontinuität',sourceLabel:'Fan-Wiki-Rechercheverweis · Filmauftritt',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Hidden_World',secret:true,dragonNames:['Ohnezahn','Lichtfurie','Dart','Pouncer','Ruffrunner'],fogPath:'M697 614q-35-27-14-67l37-36 52 5 35 23 43 9 15 42-31 36-51 5-28 26-44-19z'},
+			{id:'berk-book',name:'Berk (Buchreihe)',x:162,y:623,kind:'Insel und Siedlung',continuity:['book'],media:'Cressida Cowells Buchreihe „Drachenzähmen leicht gemacht“',description:'Berk aus der Buchreihe wird als eigene Kontinuität geführt und nicht geografisch mit der Film- oder Serienwelt gleichgesetzt.',regionLabel:'Buchkontinuität · getrennt',sourceLabel:'Fan-Wiki-Rechercheverweis · Buchkontinuität',sourceUrl:'https://howtotrainyourdragon.fandom.com/wiki/Berk_(book)',secret:false,dragonNames:[],fogPath:'M76 669q-28-26-5-60l29-33 47 4 31 23 35 8 13 34-23 27-42 2-29 22-33-16z'}
+		];
+		const mapProgressKey='dragodex-map-progress-v1';let mapDiscoveredLocations=['berk-film'],mapResearchedLocations=[],selectedMapRegion='berk-film';
+		try{const savedMapProgress=JSON.parse(localStorage.getItem(mapProgressKey)||'{}'),mapIds=new Set(mapLocations.map(location=>location.id));if(Array.isArray(savedMapProgress.discovered))mapDiscoveredLocations=[...new Set(savedMapProgress.discovered.filter(id=>mapIds.has(id)))];if(Array.isArray(savedMapProgress.researched))mapResearchedLocations=[...new Set(savedMapProgress.researched.filter(id=>mapIds.has(id)&&mapDiscoveredLocations.includes(id)))];if(!mapDiscoveredLocations.includes(selectedMapRegion))selectedMapRegion=mapDiscoveredLocations[0]||''}catch(error){document.querySelector('#count').textContent=`Kartenfortschritt konnte nicht geladen werden: ${error.message}`}
+		let currentMapViewMode='world',mapDragOccurred=false;const recentlyRevealedLocations=new Set();
+		function saveMapProgress(){try{localStorage.setItem(mapProgressKey,JSON.stringify({discovered:mapDiscoveredLocations,researched:mapResearchedLocations}));return true}catch(error){const status=document.querySelector('#locationStatus');if(status)status.textContent=`Kartenfortschritt konnte nicht gespeichert werden: ${error.message}`;return false}}
+		function mapLocationState(location){if(!mapDiscoveredLocations.includes(location.id))return'Unentdeckt';const speciesIds=[...new Set(location.dragonNames.map(name=>dragons.find(dragon=>dragon.name===name)).filter(dragon=>dragon&&dragon.speciesId).map(dragon=>dragon.speciesId))];if(speciesIds.length&&speciesIds.every(id=>discoveredSpecies.includes(id)))return'Vollständig erforscht';if(mapResearchedLocations.includes(location.id))return'Erforscht';return'Entdeckt'}
+		function mapLocationMatches(location,query){if(!query)return true;const names=location.dragonNames.join(' ');return[location.name,location.description,location.media,location.kind,location.regionLabel,names].some(value=>String(value||'').toLocaleLowerCase('de').includes(query))}
+		function animateMapReveal(ids){ids.forEach(id=>recentlyRevealedLocations.add(id));if(mode==='map')renderMap();setTimeout(()=>{ids.forEach(id=>recentlyRevealedLocations.delete(id));if(mode==='map')renderMap()},1300)}
+		function revealMapLocationsForSpecies(speciesId){const changed=[];mapLocations.forEach(location=>{const linked=location.dragonNames.some(name=>{const dragon=dragons.find(item=>item.name===name);return dragon&&dragon.speciesId===speciesId});if(linked&&!mapDiscoveredLocations.includes(location.id)){mapDiscoveredLocations.push(location.id);changed.push(location.id)}});if(changed.length){saveMapProgress();animateMapReveal(changed)}}
+		function discoverMapLocation(id){const location=mapLocations.find(item=>item.id===id);if(!location||mapDiscoveredLocations.includes(id))return;mapDiscoveredLocations.push(id);if(!saveMapProgress()){mapDiscoveredLocations.pop();return}animateMapReveal([id])}
+		function researchMapLocation(id){if(!mapDiscoveredLocations.includes(id)||mapResearchedLocations.includes(id))return;mapResearchedLocations.push(id);if(!saveMapProgress()){mapResearchedLocations.pop();return}renderMap()}
+		function mapClassColor(dragon){const value=dragonClass(dragon).toLocaleLowerCase('de');if(/angriff|stachel|pfeil/.test(value))return'#76b7d5';if(/gezeiten|flut/.test(value))return'#54c8c0';if(/feuer|chaos/.test(value))return'#df875e';if(/fels|wackerstein/.test(value))return'#ceb678';if(/phantom|geheimnis/.test(value))return'#b5a2df';return'#a6c8a9'}
+		function renderMap(){
+			const query=document.querySelector('#mapSearch').value.trim().toLocaleLowerCase('de'),continuity=document.querySelector('#mapContinuity').value,view=document.querySelector('#mapViewMode').value;
+			currentMapViewMode=view;
+			const locations=mapLocations.filter(location=>(continuity==='all'||location.continuity.includes(continuity))&&(view!=='secrets'||location.secret)&&(view!=='explorer'||mapDiscoveredLocations.includes(location.id))&&mapLocationMatches(location,query));
+			if(selectedMapRegion&&!locations.some(location=>location.id===selectedMapRegion))selectedMapRegion=locations.length?locations[0].id:'';
+			const active=mapLocations.find(location=>location.id===selectedMapRegion),isDiscovered=active&&mapDiscoveredLocations.includes(active.id),showPlaces=document.querySelector('[data-map-layer="places"]').checked,showDragons=document.querySelector('[data-map-layer="dragons"]').checked,showFog=document.querySelector('[data-map-layer="fog"]').checked;
+			document.querySelector('#mapRegions').innerHTML=locations.map(location=>{const locked=!mapDiscoveredLocations.includes(location.id),label=locked?'Nebelgebiet':location.name,state=locked?'Zu entdecken':mapLocationState(location);return `<button class="map-region-button" data-map-location="${location.id}" aria-pressed="${selectedMapRegion===location.id}"><span>${escapeHtml(label)}</span><small>${escapeHtml(state)}${location.continuity.includes('book')?' · Buchwelt':''}</small></button>`}).join('')||'<p class="map-empty">Keine passenden Orte gefunden.</p>';
+			const locked=active&&!isDiscovered;
+			document.querySelector('#mapSelectedTitle').textContent=locked?'Unerkundetes Gebiet':active?active.name:'Wähle einen Ort';
+			document.querySelector('#mapDragonCount').textContent=`${locations.filter(location=>mapDiscoveredLocations.includes(location.id)).length} / ${locations.length} entdeckt`;
+			if(!active)document.querySelector('#mapSelectedInfo').innerHTML='<p>Keine passenden Orte in dieser Ansicht. Ändere Suche, Modus oder Kontinuität.</p>';
+			else if(locked)document.querySelector('#mapSelectedInfo').innerHTML=`<span class="map-status-pill">Nebel des Unbekannten</span><p>Dieser Kartenbereich ist noch nicht entdeckt. Entdecke ihn manuell, um belegte Ortsinformationen freizuschalten. Der Nebelstatus ist ein Spielmerkmal, kein Franchise-Fakt.</p><div class="map-actions"><button class="button" data-map-discover="${active.id}">Gebiet entdecken</button></div>`;
+			else{
+				const sourceUrl=safeHttps(active.sourceUrl),continuityLabel=active.continuity.map(type=>({film:'Film',series:'Serie',book:'Buch'}[type])).join(' · ');
+				const state=mapLocationState(active),dragonRows=active.dragonNames.map(name=>dragons.find(dragon=>dragon.name===name)).filter(Boolean);
+				const linkedSpecies=[...new Set(dragonRows.map(dragon=>dragon.speciesId&&speciesById.get(dragon.speciesId)).filter(Boolean).map(species=>species.name))];
+				const detailFacts=[['Ortstyp',active.kind],['Kontinuität',continuityLabel],['Medienauftritt',active.media],['Region',active.id==='berk-film'?'Barbarische Inseln':''],['Drachenarten im dokumentierten Auftritt',linkedSpecies.join(', ')]].filter(([,value])=>hasDocumentedValue(value));
+				document.querySelector('#mapSelectedInfo').innerHTML=`<span class="map-status-pill">${escapeHtml(state)}</span><p>${escapeHtml(active.description)}</p><dl class="map-facts">${detailFacts.map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl><p class="muted">Die Kartenposition ist illustrativ, nicht maßstabsgetreu und keine offizielle Koordinate. Die Drachenliste zeigt Auftritte, keine unbelegten natürlichen Lebensräume.</p><div class="map-source-links"><a href="${sourceUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(active.sourceLabel)} ↗</a></div><div class="map-actions">${state==='Entdeckt'?`<button class="button secondary" data-map-research="${active.id}">Als erforscht markieren</button>`:''}${state==='Erforscht'&&linkedSpecies.length?`<button class="button secondary" data-map-research="${active.id}">Forschungsstand aktualisieren</button>`:''}</div>`;
+			}
+			const candidateNames=active&&!locked?active.dragonNames:locations.filter(location=>mapDiscoveredLocations.includes(location.id)).flatMap(location=>location.dragonNames),uniqueNames=[...new Set(candidateNames)],dragonQuery=query;
+			const mapDragons=uniqueNames.map(name=>dragons.find(dragon=>dragon.name===name)).filter(dragon=>dragon&&(!dragonQuery||`${dragon.name} ${dragon.aliases||''} ${dragonClass(dragon)}`.toLocaleLowerCase('de').includes(dragonQuery)));
+			document.querySelector('#mapDragonHeading').textContent=active&&!locked?'Drachen-Auftritte an diesem Ort':'Drachen in entdeckten Gebieten';
+			document.querySelector('#mapDragons').innerHTML=mapDragons.length?mapDragons.map(dragon=>`<button class="map-dragon" data-map-dragon="${escapeHtml(dragon.name)}" aria-label="${escapeHtml(dragon.name)} im Dex öffnen">${dragonThumbnail(dragon)}<span><strong>${escapeHtml(dragon.name)}</strong><small>${escapeHtml(dragonClass(dragon))}</small></span></button>`).join(''):'<p class="map-empty">Für diese Auswahl sind keine Drachen-Auftritte zugeordnet.</p>';
+			document.querySelector('#mapMarkers').classList.toggle('hidden-layer',!showPlaces);
+			document.querySelector('#mapMarkers').innerHTML=showPlaces?locations.map(location=>{const hidden=!mapDiscoveredLocations.includes(location.id),label=hidden?'':location.name,icon=hidden?'?':location.kind.includes('Siedlung')?'⌂':'✦';return `<g class="map-place-marker${hidden?' locked':''}${selectedMapRegion===location.id?' selected':''}" data-map-location="${location.id}" role="button" tabindex="0" aria-label="${hidden?'Unerkundetes Gebiet':escapeHtml(location.name)}" aria-pressed="${selectedMapRegion===location.id}"><circle class="marker-halo" cx="${location.x}" cy="${location.y}" r="19"></circle><circle class="marker-dot" cx="${location.x}" cy="${location.y}" r="8"></circle><text x="${location.x}" y="${location.y+4}" text-anchor="middle">${icon}</text><text x="${location.x+22}" y="${location.y-16}">${escapeHtml(label)}</text></g>`}).join(''):'';
+			document.querySelector('#mapFog').classList.toggle('hidden-layer',!showFog);
+			document.querySelector('#mapFog').innerHTML=showFog?locations.filter(location=>!mapDiscoveredLocations.includes(location.id)||recentlyRevealedLocations.has(location.id)).map(location=>{const clearing=recentlyRevealedLocations.has(location.id);return `<g aria-label="Unerkundetes Gebiet"><path class="map-fog-shape${clearing?' fog-clearing':''}" d="${location.fogPath}"></path><path class="map-fog-pattern${clearing?' fog-clearing':''}" d="${location.fogPath}"></path>${clearing?'':`<text class="map-fog-label" x="${location.x}" y="${location.y+42}">UNERKUNDET</text>`}</g>`}).join(''):'';
+			document.querySelector('#mapDragonMarkers').classList.toggle('hidden-layer',!showDragons||view!=='dragons');
+			document.querySelector('#mapDragonMarkers').innerHTML=showDragons&&view==='dragons'?locations.filter(location=>mapDiscoveredLocations.includes(location.id)).flatMap(location=>location.dragonNames.map((name,index)=>{const dragon=dragons.find(item=>item.name===name);if(!dragon||query&&!`${dragon.name} ${dragon.aliases||''} ${dragonClass(dragon)}`.toLocaleLowerCase('de').includes(query))return'';const angle=(index/Math.max(location.dragonNames.length,1))*Math.PI*2,x=location.x+Math.cos(angle)*44,y=location.y+Math.sin(angle)*44;return `<g class="map-dragon-marker" data-map-dragon="${escapeHtml(dragon.name)}" role="button" tabindex="0" aria-label="${escapeHtml(dragon.name)} im Dex öffnen" style="--marker-color:${mapClassColor(dragon)}"><circle class="dragon-marker-ring" cx="${x}" cy="${y}" r="14"></circle><text x="${x}" y="${y+1}">${escapeHtml((dragonClass(dragon)||dragon.name).slice(0,1))}</text></g>`})).join(''):'';
+			renderSavedLocations()
+		}
+		const mapSvg=document.querySelector('#dragonWorldMap'),mapViewport=document.querySelector('#mapViewport'),mapScene=document.querySelector('#mapScene'),mapView={scale:1,tx:0,ty:0},mapPointers=new Map(),mapGesture={pinchDistance:0};
+		function clampMapView(){mapView.tx=Math.max(1200*(1-mapView.scale),Math.min(0,mapView.tx));mapView.ty=Math.max(800*(1-mapView.scale),Math.min(0,mapView.ty))}
+		function applyMapView(){clampMapView();mapScene.setAttribute('transform',`translate(${mapView.tx} ${mapView.ty}) scale(${mapView.scale})`);document.querySelector('#mapZoomLevel').textContent=`${Math.round(mapView.scale*100)}%`}
+		function mapPointFromClient(clientX,clientY){const point=mapSvg.createSVGPoint();point.x=clientX;point.y=clientY;return point.matrixTransform(mapSvg.getScreenCTM().inverse())}
+		function zoomMapAt(factor,point){const nextScale=Math.max(1,Math.min(5,mapView.scale*factor));const fixedPoint=point||{x:600,y:400},worldX=(fixedPoint.x-mapView.tx)/mapView.scale,worldY=(fixedPoint.y-mapView.ty)/mapView.scale;mapView.scale=nextScale;mapView.tx=fixedPoint.x-worldX*nextScale;mapView.ty=fixedPoint.y-worldY*nextScale;applyMapView()}
+		function zoomMapToLocation(location,reset){if(reset){mapView.scale=1;mapView.tx=0;mapView.ty=0}else{if(!location)return;mapView.scale=2.15;mapView.tx=600-location.x*mapView.scale;mapView.ty=400-location.y*mapView.scale}applyMapView()}
+		function resetMapOverview(){document.querySelector('#mapViewMode').value='world';document.querySelector('#mapContinuity').value='all';document.querySelector('#mapSearch').value='';selectedMapRegion=mapDiscoveredLocations.includes('berk-film')?'berk-film':mapDiscoveredLocations[0]||'';zoomMapToLocation(null,true);renderMap()}
+		function selectMapLocation(id,zoom){const location=mapLocations.find(item=>item.id===id);if(!location)return;selectedMapRegion=id;if(zoom&&mapDiscoveredLocations.includes(id))zoomMapToLocation(location,false);renderMap()}
+		function observeDragonCards(){const cards=grid.querySelectorAll('.card[data-open]');cards.forEach(card=>{if(card.dataset.imageObserved)return;card.dataset.imageObserved='true';const dragon=dragons.find(d=>d.name===card.dataset.open);if(!dragon||imageIsUsable(imageSelections[dragon.id],dragon)||imageSearches[dragon.id])return;if(dragonImageObserver)dragonImageObserver.observe(card);else if(card.getBoundingClientRect().top<window.innerHeight+180)searchCommonsImages(dragon)})}
+		const dragonImageObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;dragonImageObserver.unobserve(entry.target);const dragon=dragons.find(d=>d.name===entry.target.dataset.open);if(dragon&&!imageIsUsable(imageSelections[dragon.id],dragon)&&!imageSearches[dragon.id])searchCommonsImages(dragon)}),{rootMargin:'180px'}):null;
+		new MutationObserver(observeDragonCards).observe(grid,{childList:true});
+		function render(){
+			const isDiscovery=mode==='species',q=isDiscovery?'':search.value.trim().toLocaleLowerCase('de'),type=filter.value,medium=mediumFilter.value,ability=abilityFilter.value,color=colorFilter.value,license=licenseFilter.value,recordType=recordTypeFilter.value,speciesId=speciesFilter.value;
+			const records=isDiscovery?speciesCatalog:dragons;
+			const list=isDiscovery?records:records.filter(d=>{
+				const species=speciesById.get(d.speciesId),linkedNames=d.recordType==='species'?dragons.filter(item=>item.recordType==='individual'&&item.speciesId===d.speciesId).map(item=>item.name).join(' '):species?species.name:'';
+				const textMatches=!q||[d.name,d.aliases,dragonClass(d),d.class,d.desc,d.home,d.power,d.source,d.englishName,linkedNames].some(value=>String(value||'').toLocaleLowerCase('de').includes(q));
+				const typeMatches=recordType==='all'||d.recordType===recordType,mediumMatches=medium==='all'||mediaTypes(d).includes(medium),abilityMatches=ability==='all'||(ability==='unknown'?(!hasDocumentedValue(d.power)):d.power===ability),colorMatches=color==='all'||(color==='unknown'?!hasDocumentedValue(d.appearanceColor):d.appearanceColor===color);
+				const state=imageSearches[d.id],types=licenseCategories(d),selected=imageIsUsable(imageSelections[d.id],d),isUnsearched=!state||state.status!=='done',isNoResults=Boolean(state&&state.status==='done'&&!types.length),isFree=types.some(value=>['cc-by','cc-by-sa','cc0','public-domain'].includes(value)),isPending=isFree&&!selected;
+				const licenseMatches=license==='all'||(license==='free'&&isFree)||(license==='pending'&&isPending)||(license==='restricted'&&types.includes('restricted'))||(license==='unknown'&&types.includes('unknown'))||(license==='noResults'&&isNoResults)||(license==='none'&&isUnsearched)||types.includes(license),speciesMatches=speciesId==='all'||d.speciesId===speciesId;
+				return textMatches&&typeMatches&&(type==='Alle'||dragonClass(d)===type)&&speciesMatches&&mediumMatches&&abilityMatches&&colorMatches&&licenseMatches
+			});
+			document.querySelector('#count').textContent=isDiscovery?`${discoveredSpecies.length} von ${speciesCatalog.length} entdeckt · ${list.length} Arten`: `${list.length} von ${dragons.length} Einträgen`;
+			document.querySelector('#catalogHeading').textContent=isDiscovery?'Arten entdecken':'Drachen-Dex & Arten';
+			document.querySelector('#speciesDiscoverNote').classList.toggle('hidden',!isDiscovery);
+			document.querySelector('#dexToolbar').classList.toggle('hidden',isDiscovery);
+			document.querySelector('#qualityReport').classList.toggle('hidden',isDiscovery);
+			document.querySelectorAll('.catalog-tabs [data-mode]').forEach(button=>{if(button.dataset.mode===mode)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+			if(!isDiscovery)renderDatabaseAudit();
+			grid.innerHTML=list.length?list.map(d=>{
+				const speciesFound=!d.speciesId||discoveredSpecies.includes(d.speciesId),species=speciesById.get(d.speciesId),rank=d.speciesId?discoveredSpecies.indexOf(d.speciesId)+1:0;
+				if(isDiscovery&&!speciesFound)return `<article class="card locked-card"><div class="art"><span class="species-silhouette" aria-hidden="true">🐉</span><span class="species-question" aria-hidden="true">?</span></div><div class="body"><h3 class="name locked-name">Unbekannte Drachenart</h3><span class="badge">Unentdeckt</span><p class="desc">Name, Klasse und Steckbrief bleiben verborgen, bis du diese Art manuell als gefunden bestätigst.</p><button class="button secondary" data-discover-species="${escapeHtml(d.speciesId)}">Manuell entdeckt · +100 XP</button></div></article>`;
+				const individualCount=d.recordType==='species'?dragons.filter(item=>item.recordType==='individual'&&item.speciesId===d.speciesId).length:0,kind={species:'Drachenart',individual:'Benannter Drache'}[d.recordType]||'',classBadge=hasDocumentedValue(dragonClass(d))?`<span class="badge">${escapeHtml(dragonClass(d))}</span>`:'',kindBadge=kind?`<span class="record-badge">${kind}${rank?` · Entdeckungsrang #${rank}`:''}</span>`:'',description=hasDocumentedValue(d.desc)?`<p class="desc">${escapeHtml(d.desc)}</p>`:'',rarity=hasDocumentedValue(d.rarity)?`<p class="desc">Seltenheit: ${escapeHtml(d.rarity)}</p>`:'';
+				const discoveryBadge=isDiscovery?'Entdeckt':speciesFound?'Eintrag offen':'Noch unentdeckt';
+				return `<article class="card" data-open="${escapeHtml(d.name)}" tabindex="0" aria-label="Steckbrief öffnen: ${escapeHtml(d.name)}">${dragonArt(d)}<div class="body"><h3 class="name">${escapeHtml(d.name)}</h3>${classBadge}${kindBadge}${!isDiscovery?`<span class="record-badge">${discoveryBadge}</span>`:''}${species&&d.recordType==='individual'?`<span class="record-badge">Art: ${escapeHtml(species.name)}</span>`:''}${d.recordType==='species'?`${individualCount?`<p class="desc">${individualCount} zugeordnete benannte Individuen</p>`:''}${rarity}`:''}${description}<div class="card-actions"><button class="button secondary details-button" data-name="${escapeHtml(d.name)}">Steckbrief ansehen</button><button class="favorite" data-favorite="${escapeHtml(d.name)}" aria-label="${favorites.includes(d.name)?'Aus Favoriten entfernen':'Als Favorit markieren'}: ${escapeHtml(d.name)}" aria-pressed="${favorites.includes(d.name)}">${favorites.includes(d.name)?'★':'☆'}</button></div></div></article>`
+			}).join(''):'<div class="empty">Keine Drachen gefunden. Passe deine Suche oder den Filter an.</div>';
+			updateDrawerProgress()
+		}
+		function showMode(next){if(next==='home'){showHome();return}if(!['dex','species','discoveries','ranking','map','settings'].includes(next))return;mode=next;closeDrawer();document.querySelector('#homeScreen').classList.add('hidden');document.querySelector('#modeScreen').classList.remove('hidden');const titles={dex:['Drachen-Dex & Arten','Alle vorhandenen Arten und benannten Drachen samt Steckbriefen ansehen. Der Entdeckungsstatus ist separat markiert.'],species:['Drachenarten entdecken','Finde Arten und bestätige Sichtungen manuell. Es gibt noch keine automatische Bilderkennung.'],discoveries:['Meine Entdeckungen','Dein lokal gespeicherter Fortschritt, Entdeckungsrang und XP.'],ranking:['Favoriten-Ranking','Ordne deine Lieblingsdrachen und behalte deine persönliche Rangliste im Blick.'],map:['Weltkarte','Erkunde eine interaktive, schematische Karte mit getrennten Film-, Serien- und Buchkontinuitäten.'],settings:['Einstellungen','Verwalte lokale Entdeckungen und sieh den Status der Scan-Funktion.']};document.querySelector('#modeTitle').textContent=titles[next][0];document.querySelector('#modeDescription').textContent=titles[next][1];document.querySelector('#libraryMode').classList.toggle('hidden',next!=='dex'&&next!=='species');document.querySelector('#rankingMode').classList.toggle('hidden',next!=='ranking');document.querySelector('#discoveryMode').classList.toggle('hidden',next!=='discoveries');document.querySelector('#mapMode').classList.toggle('hidden',next!=='map');document.querySelector('#settingsMode').classList.toggle('hidden',next!=='settings');if(next==='species'){search.value='';filter.value='Alle';recordTypeFilter.value='all';mediumFilter.value='all';abilityFilter.value='all';colorFilter.value='all';licenseFilter.value='all';speciesFilter.value='all'}if(next==='ranking')renderRanking();else if(next==='map'){if(!mapDiscoveredLocations.includes(selectedMapRegion))selectedMapRegion=mapDiscoveredLocations[0]||'';updateLocationSpeciesOptions();renderMap();applyMapView()}else if(next==='discoveries')renderDiscoveryDashboard();else if(next==='settings')document.querySelector('#settingsStatus').textContent='';if(next==='dex'||next==='species')render();updateDrawerProgress()}
+		function showHome(){mode='home';closeDrawer();document.querySelector('#homeScreen').classList.remove('hidden');document.querySelector('#modeScreen').classList.add('hidden');updateDrawerProgress()}
+		function toggleDrawer(force){const menu=document.querySelector('#sideMenu'),backdrop=document.querySelector('#menuBackdrop'),open=typeof force==='boolean'?force:!menu.classList.contains('open');menu.classList.toggle('open',open);backdrop.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));document.querySelector('#menuToggle').setAttribute('aria-expanded',String(open));document.body.classList.toggle('menu-open',open);if(open)document.querySelector('#closeMenu').focus()}
+		function closeDrawer(){if(document.querySelector('#sideMenu').classList.contains('open')){toggleDrawer(false);document.querySelector('#menuToggle').focus()}}
+		function toggleFavorite(name){if(favorites.includes(name))favorites=favorites.filter(item=>item!==name);else favorites.push(name);saveFavorites();if(mode==='ranking')renderRanking();else render()}
+		const auditFields=[['sex','Geschlecht'],['appearanceColor','Farbe'],['appearance','Aussehen'],['size','Größe'],['weight','Gewicht'],['wingspan','Flügelspannweite'],['power','Fähigkeiten'],['attackMethods','Angriffsmöglichkeiten'],['home','Lebensraum'],['food','Ernährung'],['behavior','Verhalten'],['intelligence','Intelligenz'],['socialBehavior','Sozialverhalten'],['reproduction','Fortpflanzung'],['weaknesses','Schwächen'],['variants','Varianten'],['subspecies','Unterarten'],['personality','Persönlichkeit'],['riders','Reiter / Bezugspersonen'],['family','Familie'],['relationships','Beziehungen'],['firstAppearance','Erstes Auftreten'],['events','Besondere Ereignisse']];
+		function renderDatabaseAudit(){
+			const individuals=dragons.filter(entry=>entry.recordType==='individual'),unclassified=dragons.filter(entry=>entry.recordType==='unverified'),duplicates=new Set(),seenNames=new Set();
+			dragons.forEach(entry=>{const name=stableSlug(entry.name);if(seenNames.has(name))duplicates.add(name);seenNames.add(name)});
+			const missingFacts=dragons.reduce((sum,entry)=>sum+auditFields.filter(([field])=>!hasDocumentedValue(entry[field])).length,0);
+			const complete=dragons.filter(entry=>auditFields.every(([field])=>hasDocumentedValue(entry[field]))&&entry.sourceVerified===true&&safeHttps(entry.verifiedSourceUrl)).length;
+			const countMedium=medium=>dragons.filter(entry=>mediaTypes(entry).includes(medium)).length;
+			const confirmedImages=dragons.filter(entry=>imageIsUsable(imageSelections[entry.id],entry)).length;
+			const officialSources=dragons.filter(entry=>entry.sourceKind==='official'&&entry.sourceVerified===true).length;
+			const fanWikiLinks=dragons.filter(entry=>safeHttps(entry.wikiUrl)).length;
+			const metrics=[['Drachenarten',speciesCatalog.length],['Benannte Individuen',individuals.length],['Individuen ohne Artzuordnung',individuals.filter(entry=>!speciesById.has(entry.speciesId)).length],['Noch ungeklärte Einträge',unclassified.length],['Film-Zuordnungen',countMedium('film')],['Serien-Zuordnungen',countMedium('series')],['Buch-Zuordnungen',countMedium('book')],['Kurzfilm-/Special-Zuordnungen',countMedium('special')],['Vollständig dokumentiert',complete],['Fehlende Profilangaben',missingFacts],['Einträge mit Fan-Wiki-Link',fanWikiLinks],['Verifizierte offizielle Quellen',officialSources],['Bilder mit Rechtebeleg',confirmedImages],['Exakt doppelte Namen',duplicates.size]];
+			document.querySelector('#qualityReportBody').innerHTML=`<div class="quality-report-grid">${metrics.map(([label,value])=>`<div>${label}<strong>${value}</strong></div>`).join('')}</div><p>Medienzahlen beruhen auf vorhandenen, teils ungeprüften Datensatzangaben und sind kein Vollständigkeitsnachweis. „Vollständig“ bedeutet: alle ${auditFields.length} Profilfelder sind belegt und eine verifizierte Quelle ist hinterlegt. Fehlende Angaben zählen leere, als unbekannt markierte oder noch nicht recherchierte Felder. Ein Fan-Wiki-Link ist ein Recherchehinweis, keine unabhängige Bestätigung. Exakte Namensgleichheit erkennt keine abweichenden Schreibweisen oder mögliche Alias-Dubletten.</p><p>Die angegebene Fan-Wiki-Kategorie war beim Abruf nicht zugänglich (HTTP 403). Die offizielle DreamWorks-Seite kennzeichnet die Inhalte als urheberrechtlich geschützt; sie erteilt keine Bildlizenz. Deshalb wird kein Bild ohne separaten Rechtebeleg freigegeben.</p><p>Quellen: <a href="https://www.dreamworks.com/how-to-train-your-dragon" target="_blank" rel="noopener noreferrer">DreamWorks-Franchise-Seite</a> · <a href="https://drachenzahmen-leicht-gemacht.fandom.com/de/wiki/Kategorie:Drachenarten" target="_blank" rel="noopener noreferrer">Fan-Wiki-Artenkategorie</a> · <a href="https://www.jetpunk.com/" target="_blank" rel="noopener noreferrer">JetPunk-Artenliste</a>.</p>`;
+		}
+		let returnFocus=null;
+		function open(name){
+			const d=dragons.find(x=>x.name===name);if(!d||(mode==='species'&&d.speciesId&&!discoveredSpecies.includes(d.speciesId)))return;
+			returnFocus=document.activeElement;
+			const species=speciesById.get(d.speciesId),isSpecies=d.recordType==='species',individuals=isSpecies?dragons.filter(item=>item.recordType==='individual'&&item.speciesId===d.speciesId):[];
+			const previousClassification=d.taxonomyClass&&d.class!=='Nicht angegeben'&&d.class!==d.taxonomyClass?`<div><dt>Bisheriger Datensatzwert</dt><dd>${escapeHtml(d.class)}</dd></div>`:'';
+			const infoSource=d.wikiUrl?`<div><dt>Recherchequelle</dt><dd>Fan-Wiki-Rechercheverweis (nicht unabhängig geprüft): <a href="${escapeHtml(d.wikiUrl)}" target="_blank" rel="noopener noreferrer">Drachenzähmen leicht gemacht Wiki ↗</a></dd></div>`:'';
+			const dataSource=hasDocumentedValue(d.source)?`<div><dt>Datensatz-Herkunft</dt><dd>${escapeHtml(d.source)}</dd></div>`:'';
+			const selectedImage=imageIsUsable(imageSelections[d.id],d)?imageSelections[d.id]:null;
+			const imageCredit=selectedImage?`<div><dt>Bildnachweis</dt><dd>${imageAttribution(selectedImage)}<br><a href="${escapeHtml(selectedImage.source)}" target="_blank" rel="noopener noreferrer">Originaldatei bei Wikimedia Commons ↗</a>${selectedImage.licenseUrl?` · <a href="${escapeHtml(selectedImage.licenseUrl)}" target="_blank" rel="noopener noreferrer">Lizenztext ↗</a>`:''}${selectedImage.licenseAutoSelected?'<br><span class="muted">Motiv nicht visuell geprüft; Dateilizenz deckt Franchise-Rechte nicht automatisch ab.</span>':''}</dd></div>`:'';
+			const detailRows=[['Englischer Name / Alias',d.englishName||d.aliases],['Geschlecht',d.sex],['Drachenklasse',dragonClass(d)],['Fähigkeiten / Element',d.power],['Angriffsmöglichkeiten',d.attackMethods],['Größe',d.size],['Gewicht',d.weight],['Flügelspannweite',d.wingspan],['Farbe',d.appearanceColor],['Aussehen / Merkmale',d.appearance],['Persönlichkeit',d.personality],['Lebensraum',d.home],['Ernährung',d.food],['Verhalten',d.behavior],['Intelligenz',d.intelligence],['Sozialverhalten',d.socialBehavior],['Fortpflanzung',d.reproduction],['Schwächen',d.weaknesses],['Varianten',d.variants],['Unterarten',d.subspecies],['Bekannte Reiter / Bezugspersonen',d.riders],['Familie',d.family],['Beziehungen',d.relationships],['Erstes Auftreten',d.firstAppearance],['Besondere Ereignisse',d.events],['Seltenheit',d.rarity]].filter(([,value])=>hasDocumentedValue(value));
+			const relationships=isSpecies&&individuals.length?`<section><h3 class="profile-title">Bekannte benannte Individuen</h3><div class="species-links">${individuals.map(item=>`<button type="button" data-open-dragon="${escapeHtml(item.name)}">${escapeHtml(item.name)} öffnen</button>`).join('')}</div></section>`:species?`<section><h3 class="profile-title">Drachenart</h3><div class="species-links"><button type="button" data-open-species="${escapeHtml(species.speciesId)}">${escapeHtml(species.name)} öffnen</button></div></section>`:'';
+			const mediumLabels=mediaTypes(d).filter(type=>type!=='unknown').map(type=>({film:'Film',series:'Serie',book:'Buch',special:'Kurzfilm / Special'}[type])).filter(Boolean).join(', ');
+			const mediumRow=mediumLabels?`<div><dt>Medium / Auftritte</dt><dd>${escapeHtml(mediumLabels)}</dd></div>`:'';
+			const relatedNames=new Set([d.name,...individuals.map(item=>item.name)]),mapMatches=mapLocations.filter(location=>location.dragonNames.some(dragonName=>relatedNames.has(dragonName))),mapLinks=mapMatches.length?`<section><h3 class="profile-title">Orte in gezeigten Medien</h3><p class="muted">Diese Verknüpfungen bezeichnen Medienauftritte, nicht unbelegte natürliche Lebensräume.</p><div class="species-links">${mapMatches.map(location=>`<button type="button" data-show-map-location="${location.id}">${escapeHtml(location.name)} auf Karte</button>`).join('')}</div></section>`:'';
+			const description=hasDocumentedValue(d.desc)?`<p class="detail-description">${escapeHtml(d.desc)}</p>`:'',recordKind=isSpecies?'Drachenart':d.recordType==='individual'?'Benannter Drache':'';
+			document.querySelector('#panel').innerHTML=`${dragonArt(d)}<button class="close" aria-label="Schließen">✕</button><div class="details"><span class="muted">DRAGODEX #${String(dragons.indexOf(d)+1).padStart(3,'0')} · DATENBANK ${escapeHtml(d.id)}</span><h2 id="dragonName">${escapeHtml(d.name)}</h2>${description}${recordKind?`<span class="record-badge">${recordKind}</span>`:''}<h3 class="profile-title">Steckbrief</h3><dl class="detail-list">${detailRows.map(([label,value])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}${previousClassification}${mediumRow}${infoSource}${dataSource}${imageCredit}</dl>${relationships}${mapLinks}<section class="commons-gallery" id="commonsGallery"></section><button class="button secondary" data-favorite="${escapeHtml(d.name)}" aria-pressed="${favorites.includes(d.name)}">${favorites.includes(d.name)?'★ Aus Favoriten entfernen':'☆ Zum Ranking hinzufügen'}</button></div>`;
+			modal.setAttribute('aria-labelledby','dragonName');modal.classList.add('open');renderCommonsGallery(d);
+			if(!imageIsUsable(imageSelections[d.id],d)&&!imageSearches[d.id])searchCommonsImages(d);
+			document.querySelector('#panel .close').focus()
+		}
+		function closeDetails(){if(!modal.classList.contains('open'))return;modal.classList.remove('open');if(returnFocus&&returnFocus.isConnected)returnFocus.focus()}
+		let cameraStream=null,scanPhotoTaken=false,cameraRequestId=0;const camera=document.querySelector('#camera'),capture=document.querySelector('#capture'),scanStatus=document.querySelector('#scanStatus');
+		function stopCamera(){cameraRequestId++;if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}camera.srcObject=null;camera.classList.add('hidden');document.querySelector('#takePhoto').classList.add('hidden')}
+		function openScanner(){returnFocus=document.activeElement;closeDrawer();stopCamera();scanPhotoTaken=false;capture.classList.add('hidden');document.querySelector('#retakePhoto').classList.add('hidden');document.querySelector('#startCamera').classList.remove('hidden');document.querySelector('#scanFile').value='';scanStatus.textContent='';scanner.classList.add('open');document.querySelector('#startCamera').focus()}
+		function closeScanner(){stopCamera();scanner.classList.remove('open');capture.classList.add('hidden');document.querySelector('#retakePhoto').classList.add('hidden');document.querySelector('#startCamera').classList.remove('hidden');document.querySelector('#scanFile').value='';scanPhotoTaken=false;scanStatus.textContent='';if(returnFocus&&returnFocus.isConnected)returnFocus.focus()}
+		document.querySelector('#startCamera').addEventListener('click',async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){scanStatus.textContent='Kamerazugriff wird in diesem Browser oder bei einer lokalen Datei nicht unterstützt. Öffne die Seite über HTTPS oder localhost.';return}const requestId=++cameraRequestId;scanStatus.textContent='Kameraberechtigung wird angefragt …';try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(requestId!==cameraRequestId||!scanner.classList.contains('open')){stream.getTracks().forEach(track=>track.stop());return}cameraStream=stream;camera.srcObject=stream;camera.classList.remove('hidden');document.querySelector('#takePhoto').classList.remove('hidden');document.querySelector('#startCamera').classList.add('hidden');scanStatus.textContent='Kamera bereit. Nimm ein Foto auf.'}catch(error){if(requestId!==cameraRequestId||!scanner.classList.contains('open'))return;scanStatus.textContent=error.name==='NotAllowedError'?'Kamerazugriff wurde verweigert. Erlaube den Zugriff in den Browser-Einstellungen.':'Kamera konnte nicht gestartet werden: '+error.message}});
+		document.querySelector('#takePhoto').addEventListener('click',()=>{if(!camera.videoWidth){scanStatus.textContent='Das Kamerabild ist noch nicht bereit. Bitte kurz warten.';return}capture.width=camera.videoWidth;capture.height=camera.videoHeight;capture.getContext('2d').drawImage(camera,0,0);capture.classList.remove('hidden');document.querySelector('#retakePhoto').classList.remove('hidden');scanPhotoTaken=true;scanStatus.textContent='Foto aufgenommen, aber nicht ausgewertet. Die Erkennung ist noch nicht implementiert; es wurde nichts freigeschaltet.';stopCamera()});
+		document.querySelector('#scanFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){scanStatus.textContent='Bitte wähle eine Bilddatei aus.';return}const image=new Image(),url=URL.createObjectURL(file);image.onload=()=>{try{stopCamera();capture.width=image.naturalWidth;capture.height=image.naturalHeight;capture.getContext('2d').drawImage(image,0,0);capture.classList.remove('hidden');document.querySelector('#retakePhoto').classList.remove('hidden');scanPhotoTaken=true;scanStatus.textContent='Foto geladen, aber nicht ausgewertet. Es wurde nichts freigeschaltet.'}catch(error){scanStatus.textContent='Das Bild konnte nicht verarbeitet werden: '+error.message}finally{URL.revokeObjectURL(url)}};image.onerror=()=>{URL.revokeObjectURL(url);scanStatus.textContent='Das Bild konnte nicht geöffnet werden.'};image.src=url});
+		document.querySelector('#retakePhoto').addEventListener('click',()=>{capture.classList.add('hidden');document.querySelector('#retakePhoto').classList.add('hidden');document.querySelector('#startCamera').classList.remove('hidden');scanPhotoTaken=false;scanStatus.textContent='Du kannst ein neues Foto aufnehmen.'});
+		document.querySelector('#homeScan').addEventListener('click',openScanner);document.querySelector('#goDiscoverFromScan').addEventListener('click',()=>{closeScanner();showMode('species')});
+		search.addEventListener('input',render);[filter,recordTypeFilter,speciesFilter,mediumFilter,abilityFilter,colorFilter,licenseFilter].forEach(control=>control.addEventListener('change',render));grid.addEventListener('click',e=>{const discover=e.target.closest('[data-discover-species]');if(discover){recordDiscovery(discover.dataset.discoverSpecies);return}const favoriteButton=e.target.closest('[data-favorite]');if(favoriteButton){toggleFavorite(favoriteButton.dataset.favorite);return}const button=e.target.closest('.details-button');if(button){open(button.dataset.name);return}const card=e.target.closest('[data-open]');if(card)open(card.dataset.open)});grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();open(e.target.dataset.open)}});
+		document.querySelector('#discoveryGrid').addEventListener('click',e=>{const research=e.target.closest('[data-research]');if(research){markSpeciesResearched(research.dataset.research);return}const card=e.target.closest('[data-open]');if(card)open(card.dataset.open)});
+		document.querySelector('#ranking').addEventListener('click',e=>{const remove=e.target.closest('[data-remove]');if(remove){toggleFavorite(remove.dataset.remove);return}const button=e.target.closest('[data-move]');if(!button)return;const index=favorites.indexOf(button.dataset.name),target=index+(button.dataset.move==='up'?-1:1);if(target<0||target>=favorites.length)return;[favorites[index],favorites[target]]=[favorites[target],favorites[index]];saveFavorites();renderRanking()});
+		document.querySelector('#panel').addEventListener('change',e=>{const result=e.target.closest('.commons-result');if(!result)return;const visual=result.querySelector('[data-review-image]'),rights=result.querySelector('[data-review-rights]'),evidence=result.querySelector('[data-rights-source]'),button=result.querySelector('[data-use-image]');if(button)button.disabled=!(visual&&visual.checked&&rights&&rights.checked&&evidence&&safeHttps(evidence.value))});
+		document.querySelector('#panel').addEventListener('click',e=>{if(e.target.closest('.close'))closeDetails();const mapButton=e.target.closest('[data-show-map-location]');if(mapButton){const locationId=mapButton.dataset.showMapLocation;closeDetails();showMode('map');document.querySelector('#mapSearch').value='';document.querySelector('#mapContinuity').value='all';document.querySelector('#mapViewMode').value='world';selectMapLocation(locationId,true);return}const speciesButton=e.target.closest('[data-open-species]');if(speciesButton){const species=speciesById.get(speciesButton.dataset.openSpecies);if(species)open(species.name);return}const individualButton=e.target.closest('[data-open-dragon]');if(individualButton){open(individualButton.dataset.openDragon);return}const button=e.target.closest('[data-favorite]');if(button){toggleFavorite(button.dataset.favorite);return}const searchButton=e.target.closest('[data-search-commons]');if(searchButton){const dragon=dragons.find(item=>item.id===searchButton.dataset.searchCommons);if(dragon)searchCommonsImages(dragon);return}const imageButton=e.target.closest('[data-use-image]');if(imageButton){const result=imageButton.closest('.commons-result'),visual=result&&result.querySelector('[data-review-image]'),rights=result&&result.querySelector('[data-review-rights]'),evidence=result&&result.querySelector('[data-rights-source]');selectCommonsImage(imageButton.dataset.imageDragon,Number(imageButton.dataset.useImage),Boolean(visual&&visual.checked),Boolean(rights&&rights.checked),evidence&&evidence.value)}});
+		modal.addEventListener('click',e=>{if(e.target===modal)closeDetails()});
+		document.querySelector('#closeScanner').addEventListener('click',closeScanner);scanner.addEventListener('click',e=>{if(e.target===scanner)closeScanner()});
+		document.querySelector('#menuToggle').addEventListener('click',()=>toggleDrawer());document.querySelector('#closeMenu').addEventListener('click',()=>closeDrawer());document.querySelector('#menuBackdrop').addEventListener('click',()=>closeDrawer());document.querySelector('body').addEventListener('click',e=>{const button=e.target.closest('[data-mode]');if(button)showMode(button.dataset.mode)});
+		document.querySelector('#requestLocation').addEventListener('click',()=>{const status=document.querySelector('#locationStatus');if(!navigator.geolocation){status.textContent='Standortzugriff wird von diesem Browser nicht unterstützt.';return}status.textContent='Standort wird angefragt …';navigator.geolocation.getCurrentPosition(position=>{currentPosition={latitude:position.coords.latitude,longitude:position.coords.longitude};document.querySelector('#saveLocation').disabled=false;status.textContent=`Position freigegeben: ${currentPosition.latitude.toFixed(5)}, ${currentPosition.longitude.toFixed(5)}. Noch nicht gespeichert.`},error=>{currentPosition=null;document.querySelector('#saveLocation').disabled=true;status.textContent=error.code===error.PERMISSION_DENIED?'Standortzugriff wurde verweigert. Erlaube ihn in den Browser-Einstellungen, falls du möchtest.':error.code===error.TIMEOUT?'Standortabfrage dauerte zu lange. Bitte versuche es erneut.':'Dein Standort konnte nicht ermittelt werden.'},{enableHighAccuracy:false,timeout:12000,maximumAge:60000})});
+		document.querySelector('#saveLocation').addEventListener('click',()=>{if(!currentPosition)return;realLocations.unshift({...currentPosition,speciesId:document.querySelector('#locationSpecies').value||null,savedAt:new Date().toISOString()});if(saveRealLocations()){renderSavedLocations();document.querySelector('#locationStatus').textContent='Fundort wurde lokal gespeichert.';currentPosition=null;document.querySelector('#saveLocation').disabled=true}});
+		document.querySelector('#savedLocations').addEventListener('click',e=>{const button=e.target.closest('[data-remove-location]');if(!button)return;realLocations.splice(Number(button.dataset.removeLocation),1);if(saveRealLocations())renderSavedLocations()});
+		document.querySelector('#resetDiscoveries').addEventListener('click',()=>{if(!window.confirm('Alle manuell bestätigten Drachenarten, Forschungsfortschritte und XP auf diesem Gerät löschen?'))return;const previousDiscoveries=discoveredSpecies,previousResearch=researchedSpecies;discoveredSpecies=[];researchedSpecies=[];if(!persistDiscoveries()){discoveredSpecies=previousDiscoveries;researchedSpecies=previousResearch;return}updateLocationSpeciesOptions();updateDrawerProgress();renderDiscoveryDashboard();if(mode==='species'||mode==='dex')render();document.querySelector('#settingsStatus').textContent='Entdeckungen und XP wurden zurückgesetzt.'});
+		document.querySelector('#mapSearch').addEventListener('input',renderMap);document.querySelector('#mapViewMode').addEventListener('change',e=>{if(e.target.value==='world')zoomMapToLocation(null,true);else if(e.target.value==='island'){const location=mapLocations.find(item=>item.id===selectedMapRegion);if(location&&mapDiscoveredLocations.includes(location.id))zoomMapToLocation(location,false)}renderMap()});document.querySelector('#mapContinuity').addEventListener('change',renderMap);document.querySelectorAll('[data-map-layer]').forEach(control=>control.addEventListener('change',renderMap));
+		document.querySelector('#mapMode').addEventListener('click',e=>{if(mapDragOccurred){mapDragOccurred=false;return}const discover=e.target.closest('[data-map-discover]');if(discover){discoverMapLocation(discover.dataset.mapDiscover);return}const research=e.target.closest('[data-map-research]');if(research){researchMapLocation(research.dataset.mapResearch);return}const location=e.target.closest('[data-map-location]');if(location){selectMapLocation(location.dataset.mapLocation,true);return}const dragon=e.target.closest('[data-map-dragon]');if(dragon)open(dragon.dataset.mapDragon)});
+		document.querySelector('#mapMode').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-map-location],[data-map-dragon]')){e.preventDefault();e.target.click()}});
+		document.querySelector('#mapZoomIn').addEventListener('click',()=>zoomMapAt(1.25));document.querySelector('#mapZoomOut').addEventListener('click',()=>zoomMapAt(.8));document.querySelector('#mapResetView').addEventListener('click',resetMapOverview);
+		mapViewport.addEventListener('wheel',e=>{e.preventDefault();zoomMapAt(e.deltaY<0?1.12:.89,mapPointFromClient(e.clientX,e.clientY))},{passive:false});
+		mapViewport.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0||e.target.closest('[data-map-location],[data-map-dragon]'))return;const point=mapPointFromClient(e.clientX,e.clientY);mapPointers.set(e.pointerId,{x:point.x,y:point.y,clientX:e.clientX,clientY:e.clientY});mapViewport.setPointerCapture(e.pointerId);if(mapPointers.size===2){const points=[...mapPointers.values()];mapGesture.pinchDistance=Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y)}});
+		mapViewport.addEventListener('pointermove',e=>{const previous=mapPointers.get(e.pointerId);if(!previous)return;const point=mapPointFromClient(e.clientX,e.clientY);if(mapPointers.size>=2){mapPointers.set(e.pointerId,{x:point.x,y:point.y,clientX:e.clientX,clientY:e.clientY});const points=[...mapPointers.values()],distance=Math.hypot(points[0].x-points[1].x,points[0].y-points[1].y),center={x:(points[0].x+points[1].x)/2,y:(points[0].y+points[1].y)/2};if(mapGesture.pinchDistance>0&&distance>0)zoomMapAt(distance/mapGesture.pinchDistance,center);mapGesture.pinchDistance=distance;mapDragOccurred=true;mapViewport.classList.add('is-dragging');return}const dx=point.x-previous.x,dy=point.y-previous.y;if(Math.hypot(e.clientX-previous.clientX,e.clientY-previous.clientY)>3)mapDragOccurred=true;mapView.tx+=dx;mapView.ty+=dy;mapPointers.set(e.pointerId,{x:point.x,y:point.y,clientX:e.clientX,clientY:e.clientY});applyMapView();mapViewport.classList.add('is-dragging')});
+		const finishMapPointer=e=>{mapPointers.delete(e.pointerId);if(mapPointers.size<2)mapGesture.pinchDistance=0;if(!mapPointers.size){mapViewport.classList.remove('is-dragging');setTimeout(()=>{mapDragOccurred=false},0)}};mapViewport.addEventListener('pointerup',finishMapPointer);mapViewport.addEventListener('pointercancel',finishMapPointer);mapViewport.addEventListener('lostpointercapture',finishMapPointer);
+		document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(scanner.classList.contains('open'))closeScanner();else if(modal.classList.contains('open'))closeDetails();else closeDrawer()}});
+		showHome();
+	</script>
+	<script>
+		if ("serviceWorker" in navigator) {
+			window.addEventListener("load", () => {
+				navigator.serviceWorker.register("./sw.js").catch(error => {
+					console.warn("Service Worker konnte nicht registriert werden:", error);
+				});
+			});
+		}
+
+		let installPrompt = null;
+		const installButton = document.querySelector("#installApp");
+		const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+		if (!standalone) installButton.classList.remove("hidden");
+		window.addEventListener("beforeinstallprompt", event => {
+			event.preventDefault();
+			installPrompt = event;
+			installButton.classList.remove("hidden");
+		});
+		installButton.addEventListener("click", async () => {
+			if (installPrompt) {
+				installPrompt.prompt();
+				await installPrompt.userChoice;
+				installPrompt = null;
+				installButton.classList.add("hidden");
+				return;
+			}
+			const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+			if (ios) {
+				alert("Tippe in Safari auf das Teilen-Symbol und danach auf „Zum Home-Bildschirm“.");
+			} else {
+				alert("Öffne das Browsermenü und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.");
+			}
+		});
+		window.addEventListener("appinstalled", () => installButton.classList.add("hidden"));
+	</script>
+</body>
+</html>
+
+
